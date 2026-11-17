@@ -1,0 +1,139 @@
+:root {
+    /* Couleurs principales */
+    --color-primary: #151414;
+    --color-secondary: #00033D;
+    --color-accent: #977DFF;
+    --color-accent2: #F5F5F5;
+    --color-radial: #BD7ED9;
+    --color-background: #040410;
+}
+
+body {
+    background: radial-gradient(circle at -80% 180%, var(--color-radial), #be7ed90e 50%, transparent 75%), linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+    min-height: 100vh;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+.parent {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.inscrCell {
+    background:
+        linear-gradient(var(--color-background), var(--color-background)) padding-box,
+        linear-gradient(135deg, var(--color-accent), transparent 60%, var(--color-accent2)) border-box;
+
+    border: 1px solid transparent;
+    padding: 50px 70px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #977DFF15;
+}
+
+.half {
+    display: grid;
+    grid-template-columns: 500px 1px 350px;
+    gap: 20px;
+    align-items: center;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sep {
+    height: 100%;
+    background: linear-gradient(transparent, white, transparent);
+}
+
+.inscrTitle {
+    font-size: 20px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent2) 10%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin: 0;
+}
+
+.inscriptionForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.basicInput {
+    background:
+        linear-gradient(var(--color-background), var(--color-background)) padding-box,
+        linear-gradient(90deg, var(--color-accent), var(--color-accent2)) border-box;
+    border: 1px solid transparent;
+    padding: 10px;
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    transition: ease-in-out 0.5s;
+}
+
+.basicInput:hover {
+    
+}
+
+.basicInput::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+    z-index: -1;
+}
+
+.button {
+    color: rgb(54, 54, 54);
+    border: none;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: ease-in-out 0.5s;
+}
+
+
+
+.button2 {
+    color: rgb(54, 54, 54);
+    border: none;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+    padding: 10px;
+    padding-inline: 40px;
+    border-radius: 1000px;
+    font-size: 18px;
+    font-weight: 800;
+    transition: ease-in-out 0.5s;
+}
+
+.button:hover {
+    transform: translateY(-5px);
+    cursor: pointer;
+    box-shadow: 0 0 30px #977DFF15;
+}
+
+
+.button2:hover {
+    transform: translateY(-5px);
+    cursor: pointer;
+    box-shadow: 0 0 30px #977DFF15;
+}
