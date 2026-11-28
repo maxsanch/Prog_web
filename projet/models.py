@@ -4,11 +4,14 @@ from django.conf import settings
 
 # Create your models here.
 
-class User(AbstractUser):
-    username = None
+class User(models.Model):
+    first_name = models.CharField(max_length=100)
+    last_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = []
+    password = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.email
 
 class Tableau(models.Model):
     name = models.CharField(max_length = 200)
@@ -18,7 +21,7 @@ class Categorie(models.Model):
     name = models.CharField(max_length = 200)
     description = models.TextField()
 
-    id_tableau = models.ForeignKey(Tableau, on_delete=models.CASCADE, related_name="tableau")
+    id_tableau = models.ForeignKey(Tableau, on_delete=models.CASCADE, related_name="categorie")
 
 class Card(models.Model):
     title = models.CharField(max_length = 200)
@@ -33,8 +36,9 @@ class membership(models.Model):
     class Role(models.TextChoices):
         ADMIN = 'ADMIN', 'Administrateur'
         USER = 'USER', 'Utilisateur'
+
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
+        User,
         on_delete=models.CASCADE
     )
 

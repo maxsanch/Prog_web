@@ -11,7 +11,8 @@
                 <a href="index.html">
                 </a>
                 <div class="half">
-                    <form class="inscriptionForm" action="index.html">
+                    <form method="post" class="inscriptionForm" action="{% url 'projet:handleInscription' %}">
+                        {% csrf_token %}
                         <p class="inscrTitle">Inscrivez vous</p>
 
                         <div class="split">
@@ -27,9 +28,9 @@
                     <div class="right">
                         <h1>Créez un comtpe pour créer vos cartes !</h1>
                         <p>Vous avez déjà un compte ?</p>
-                        <div class="button2">
+                        <a href="{% url 'projet:connexion-view' %}" class="button2">
                             Connectez-vous
-                        </div>
+                        </a>
                     </div>
                 </div>
 
