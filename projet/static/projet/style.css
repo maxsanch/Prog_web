@@ -88,10 +88,6 @@ body {
     transition: ease-in-out 0.5s;
 }
 
-.basicInput:hover {
-    
-}
-
 .basicInput::before {
     content: "";
     position: absolute;
