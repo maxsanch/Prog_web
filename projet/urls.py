@@ -7,5 +7,7 @@ urlpatterns = [
     path('connexion/', views.connexion, name="connexion-view"),
     path('inscription/', views.inscription, name="inscription-view"),
     path("handleConnexion/", views.handleConnexion, name="handleConnexion"),
-    path("handleInscription/", views.handleInscription, name="handleInscription")
+    path("handleInscription/", views.handleInscription, name="handleInscription"),
+    path("createNewTable/", views.createNewTable, name="createNewTable"),
+    path("createNewCategory/<int:tableauId>", views.createNewCategory, name="createNewCategory"),
 ]

@@ -1,10 +1,9 @@
 from django.db import models
-from django.contrib.auth.models import AbstractUser
 from django.conf import settings
 
 # Create your models here.
 
-class User(models.Model):
+class Utilisateur(models.Model):
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
@@ -15,21 +14,21 @@ class User(models.Model):
 
 class Tableau(models.Model):
     name = models.CharField(max_length = 200)
-    users = models.ManyToManyField(User, through = 'membership', related_name='tableaux')
+    content = models.TextField(null=True, blank=True)
+    users = models.ManyToManyField(Utilisateur, through = 'membership', related_name='tableaux')
 
 class Categorie(models.Model):
     name = models.CharField(max_length = 200)
     description = models.TextField()
-
-    id_tableau = models.ForeignKey(Tableau, on_delete=models.CASCADE, related_name="categorie")
+    id_user = models.ForeignKey(Utilisateur, on_delete=models.CASCADE, related_name="creator", default="1")
+    id_tableau = models.ForeignKey(Tableau, on_delete=models.CASCADE, related_name="tableau")
 
 class Card(models.Model):
     title = models.CharField(max_length = 200)
     content = models.TextField()
 
-    id_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="user")
+    id_user = models.ForeignKey(Utilisateur, on_delete=models.CASCADE, related_name="user")
     id_categorie = models.ForeignKey(Categorie, on_delete=models.CASCADE, related_name="categorie")
-
 
 # pour affilier un user et son tableau 
 class membership(models.Model):
@@ -38,7 +37,7 @@ class membership(models.Model):
         USER = 'USER', 'Utilisateur'
 
     user = models.ForeignKey(
-        User,
+        Utilisateur,
         on_delete=models.CASCADE
     )
 

@@ -6,4 +6,36 @@
 
 {% block content %}
     <h1>Page de {{ user.first_name }}</h1>
+
+    <form method="post" action="{% url 'projet:createNewTable' %}">
+        {% csrf_token %}
+        <input type="text" name="name" required placeholder="Entrez le nom du tableau">
+        <textarea name="content">
+
+        </textarea>
+        <button class="button">Créer le tableau</button>
+    </form>
+
+    {% if tableaux %}
+        {% for  tableau in tableaux %}
+            <h3>{{ tableau.name }}</h3>
+            <p>{{ tableau.content }}</p>
+
+            <form method="post" action="{% url 'projet:createNewCategory' tableau.id %}">
+                {% csrf_token %}
+                <input type="text" name="name" required placeholder="Entrez le nom du tableau">
+                <textarea name="content">
+
+                </textarea>
+                <button class="button">Créer une catégorie</button>
+            </form>
+
+            {% for categorie in tableau.tableau.all %}
+                <h4>{{ categorie.name }}</h4>
+                <p>{{ categorie.description }}</p>
+            {% endfor %}
+        {% endfor %}
+    {% else %}
+        <p> Vous n'avez aucun tableau </p>
+    {% endif %}
 {% endblock %}
