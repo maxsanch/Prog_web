@@ -1,0 +1,153 @@
+:root {
+    /* Couleurs principales */
+    --color-primary: #151414;
+    --color-secondary: #00033D;
+    --color-accent: #977DFF;
+    --color-accent2: #F5F5F5;
+    --color-radial: #BD7ED9;
+    --color-background: #040410;
+    --color-title: #6c4407;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+}
+
+.rectangle{
+    border: 0.05px solid var(--color-accent2);
+    border-radius: 20px;
+    font: 1em sans-serif;
+    width: 80%;
+    height: 700px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background);
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+
+.croix{
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    color: var(--color-title);
+    font-size: 30px;
+    text-decoration: none;
+}
+
+.croix:hover{
+    cursor: pointer;
+    color: var(--color-accent2);
+    text-decoration: underline;
+}
+
+
+
+.colonne-form{
+    display: flex;
+    justify-content: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 600px;
+    gap: 20px;
+}
+
+form h2{
+    color: var(--color-title);
+}
+
+input{
+    border: 1px solid var(--color-accent2);
+    border-radius: 20px;
+    background-color: var(--color-background);
+    height: 10px;
+    font-size: 15px;
+    padding: 20px;
+    color: var(--color-accent2);
+}
+
+input::placeholder{
+    color: var(--color-accent);
+}
+
+.infos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.button{
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.button button{
+    padding: 20px;
+    border: 2px;
+    border-radius: 20px;
+    background-image: linear-gradient(to right,var(--color-accent), var(--color-accent2) );
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.colonne-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border-left: 1px solid var(--color-accent2);
+}
+
+.colonne-info h2, h3{
+    text-align: center;
+}
+
+.colonne-info a {
+    display: flex;
+    color: var(--color-background);
+    text-decoration: none;
+    justify-content: center;
+    background-color: var(--color-accent);
+    border-radius: 20px;
+    width: 200px;
+    height: 30px;
+    align-items: center;
+    font-weight: bold;
+}
+
+.colonne-info a:hover {
+    background-image: linear-gradient(to right, var(--color-accent), var(--color-accent2) );
+}
+
+.colonne-info h2{
+    display: flex;
+    color: var(--color-accent2);
+    justify-content: center;
+    margin-bottom: 100px;
+}
+
+.colonne-info h3{
+    display: flex;
+    color: var(--color-accent2);
+    justify-content: center;
+}
+
+.button button:hover{
+    cursor: pointer;
+    text-decoration: underline;
+}
