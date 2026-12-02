@@ -14,7 +14,9 @@
                     <form method="post" class="inscriptionForm" action="{% url 'projet:handleInscription' %}">
                         {% csrf_token %}
                         <p class="inscrTitle">Inscrivez vous</p>
-
+                        {% if error %}
+                            <p>{{ error }}</p>
+                        {% endif %}
                         <div class="split">
                             <input class="basicInput" type="text" name="nom" placeholder="Nom">
                             <input class="basicInput" type="text" name="prenom" placeholder="Prénom">

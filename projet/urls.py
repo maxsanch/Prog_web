@@ -4,10 +4,17 @@ from . import views
 app_name='projet'
 urlpatterns = [
     path('', views.welcome, name='welcome-view'),
+    path('tableau/<int:tableauId>', views.welcome, name='tableau-view'),
     path('connexion/', views.connexion, name="connexion-view"),
     path('inscription/', views.inscription, name="inscription-view"),
     path("handleConnexion/", views.handleConnexion, name="handleConnexion"),
     path("handleInscription/", views.handleInscription, name="handleInscription"),
     path("createNewTable/", views.createNewTable, name="createNewTable"),
     path("createNewCategory/<int:tableauId>", views.createNewCategory, name="createNewCategory"),
+    path("createNewCard/<int:tableauId>/<int:CategorieId>", views.createNewCard, name="createNewCard"),
+    path("addmembers/<int:tableauId>", views.addmembers, name="addmembers"),
+    path("TableDeletion/<int:tableauId>", views.TableDeletion, name="TableDeletion"),
+    path("CategoryDeletion/<int:tableauId>/<int:CategorieId>", views.CategoryDeletion, name="CategoryDeletion"),
+    path("CardDeletion/<int:tableauId>/<int:cardId>", views.CardDeletion, name="CardDeletion"),
+    path("deconnexion/", views.deconnexion, name="deconnexion"),
 ]
