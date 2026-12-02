@@ -201,3 +201,20 @@ input::placeholder{
         linear-gradient(var(--color-background), var(--color-background)) padding-box,
         linear-gradient(to right, var(--color-accent2) 0%, var(--color-accent) 50%, var(--color-accent) 100%) border-box;
 }
+
+.page-cards{
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    align-items: stretch;
+}
+
+.page-cards .menu_gauche{
+    background-color: var(--color-background);
+}
+
+.menu_gauche header{
+    margin-top: 10px;
+    margin-left: 15px;
+    font-weight: bold;
+    color: var(--color-accent2);
+}
