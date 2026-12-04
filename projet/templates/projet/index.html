@@ -5,37 +5,85 @@
 {% block title %} Gestio - Accueil {% endblock %}
 
 {% block content %}
-    <h1>Page de {{ user.first_name }}</h1>
 
-    <form method="post" action="{% url 'projet:createNewTable' %}">
-        {% csrf_token %}
-        <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-        <textarea name="content">
+<div class="gridMainPage">
+    <div class="leftPart">
+        {% if tableaux %}
+        {% for tableau in tableaux %}
+        <a href="{% url 'projet:tableau-view' tableau.id %}">{{ tableau.name }}</a>
+        {% endfor %}
+        {% else %}
+        <p>Vous n'avez aucun tableau</p>
+        {% endif %}
 
-        </textarea>
-        <button class="button">Créer le tableau</button>
-    </form>
+        <form method="post" action="{% url 'projet:createNewTable' %}">
+            {% csrf_token %}
+            <input type="text" name="name" required placeholder="Entrez le nom du tableau">
+            <textarea name="content">
 
-    {% if tableaux %}
-        {% for  tableau in tableaux %}
-            <h3>{{ tableau.name }}</h3>
-            <p>{{ tableau.content }}</p>
+                </textarea>
+            <button class="button">Créer le tableau</button>
+        </form>
+        {% if tableau and is_admin %}
+        <form method="post" action="{% url 'projet:addmembers' tableau.id %}">
+            {% csrf_token %}
+            <input type="email" name="mail" required placeholder="Entrez le mail à ajouter">
+            <button class="button">Ajouter un membre</button>
+        </form>
+        {% endif %}
+    </div>
+    <div class="rightPart">
+        {% if tableau %}
+        <h1>{{ tableau.name }}</h1>
+        <p>{{ tableau.content }}</p>
 
-            <form method="post" action="{% url 'projet:createNewCategory' tableau.id %}">
+        <form method="post" action="{% url 'projet:createNewCategory' tableau.id %}">
+            {% csrf_token %}
+            <input type="text" name="name" required placeholder="Entrez le nom du tableau">
+            <textarea name="content">
+
+                            </textarea>
+            <button class="button">Créer une catégorie</button>
+        </form>
+
+        <div class="categoryGestion">
+            {% for categorie in categories %}
+            <h4>{{ categorie.name }}</h4>
+            <p>{{ categorie.description }}</p>
+
+            <form method="post" action="{% url 'projet:createNewCard' tableau.id categorie.id %}">
                 {% csrf_token %}
                 <input type="text" name="name" required placeholder="Entrez le nom du tableau">
                 <textarea name="content">
-
-                </textarea>
-                <button class="button">Créer une catégorie</button>
+                        </textarea>
+                <button class="button">Créer une carte</button>
             </form>
 
-            {% for categorie in tableau.tableau.all %}
-                <h4>{{ categorie.name }}</h4>
-                <p>{{ categorie.description }}</p>
+            {% if is_admin %}
+            <a href="{% url 'projet:CategoryDeletion' tableau.id categorie.id %}">Supprimer la catégorie</a>
+            {% endif %}
+
+            {% for card in categorie.cartes.all %}
+            <h5>{{ card.title }}</h5>
+            <p>{{ card.content }}</p>
+            {% if card.creator == user or is_admin %}
+                <a href="{% url 'projet:CardDeletion' tableau.id card.id %}">Supprimer la Carte</a>
+            {% endif %}
             {% endfor %}
-        {% endfor %}
-    {% else %}
-        <p> Vous n'avez aucun tableau </p>
-    {% endif %}
+            {% endfor %}
+            {% if is_admin %}
+            <a href="{% url 'projet:TableDeletion' tableau.id %}">Supprimer le tableau</a>
+
+            {% for utilisateur in utilisateurs %}
+                <p>{{ utilisateur.first_name }}</p>
+            {% endfor %}
+            {% endif %}
+        </div>
+        {% else %}
+        <p>Vous n'avez pas séléctionné de tableau</p>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{% url 'projet:deconnexion' %}">Se déconnecter</a>
 {% endblock %}

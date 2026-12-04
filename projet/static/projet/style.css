@@ -133,3 +133,8 @@ body {
     cursor: pointer;
     box-shadow: 0 0 30px #977DFF15;
 }
+
+.gridMainPage {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+}

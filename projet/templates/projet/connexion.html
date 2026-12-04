@@ -13,8 +13,10 @@
                 <div class="half">
                     <form class="inscriptionForm"  action="{% url 'projet:handleConnexion' %}" method="post">
                         {% csrf_token %}
-
                         <p class="inscrTitle">Connectez vous</p>
+                        {% if error %}
+                            <p>{{ error }}</p>
+                        {% endif %}
                         <input class="basicInput" type="email" name="mail" placeholder="Email">
                         <input type="password" class="basicInput" name="password" placeholder="Mot de passe">
                         <button class="button">Se connecter</button>
