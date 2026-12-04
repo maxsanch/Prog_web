@@ -8,11 +8,16 @@
     --color-background: #040410;
     --color-title: #6c4407;
     --color-text: #595252; /* grey */
+    --color-liste: linear-gradient(to bottom right, rgba(255, 255, 255, 0.4), rgba(151, 125, 255, 0.4));
+    --color-card: #D9D9D9;
+    --ombre: 0 4px 4px rgba(0, 0, 0, 0.25);
+    --degrade-bouton: linear-gradient(to right, var(--color-accent), var(--color-accent2));
 }
 
 *{
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body{
@@ -22,6 +27,7 @@ body{
     height: 100vh;
     background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
     flex-direction: column;
+    font-family: sans-serif;
 }
 
 .rectangle{
@@ -93,12 +99,7 @@ input::placeholder{
     gap: 20px;
 }
 
-.button{
-    display: grid;
-    grid-template-columns: 1fr;
-}
-
-.button button{
+.btn-prim {
     padding: 20px;
     border: 2px;
     border-radius: 20px;
@@ -153,7 +154,7 @@ input::placeholder{
     justify-content: center;
 }
 
-.button button:hover{
+.btn-prim:hover{
     cursor: pointer;
     text-decoration: underline;
 }
@@ -213,8 +214,160 @@ input::placeholder{
 }
 
 .menu_gauche header{
-    margin-top: 10px;
-    margin-left: 15px;
     font-weight: bold;
     color: var(--color-accent2);
+    align-self: flex-start;
+    border-bottom: 1px dashed var(--color-accent);
+    padding-bottom: 15px;
+}
+
+.menu_gauche{
+    display: flex;
+    flex-direction: column;
+    padding: 10px 15px;
+    gap: 20px;
+    border-right: 1px solid var(--color-accent2);
+}
+
+.btn-actions-menu{
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn-menu-gauche{
+    width: 80%;
+    padding: 7px 10px;
+}
+
+.elements_tableaux{
+    color: var(--color-text);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.my_table{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.my_table h3{
+   font-size: 16px;
+}
+
+.my_table button{
+    background: none;
+    border: none;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.elements_tableaux ul{
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.elements_tableaux ul li:hover{
+    color: var(--color-accent2);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 4px;
+}
+
+.elements_tableaux ul{
+    max-height: 200px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) rgba(255, 255, 255, 0.1);
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.zone_tableaux{
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    overflow-x: auto;
+    flex-grow: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) rgba(255, 255, 255, 0.1);
+    padding: 20px 30px;
+}
+
+.liste{
+    background: var(--color-liste);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-radius: 10px;
+    width: 280px;
+    box-shadow: var(--ombre);
+    flex-shrink: 0;
+}
+
+.header_liste{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header_card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cards{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card{
+    background-color: var(--color-card);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--ombre);
+}
+
+.btn-icone{
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.colonne{
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.barre_haut{
+    display: flex;
+    justify-content: flex-end ;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 30px;
+}
+
+.btn-membre{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--degrade-bouton);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
 }
