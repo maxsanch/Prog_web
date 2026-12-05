@@ -32,7 +32,7 @@ def welcome(request, tableauId=None):
     # Si l'utilisateur n'est pas connecté, on le renvoie vers la page de connexion
     user = get_current_user(request)
     if user is None:
-        return HttpResponseRedirect(reverse('projet:connexion-view'))
+        return render(request, 'projet/index.html')
 
     tableaux = user.tableaux.all()
     tableau=None
@@ -57,7 +57,7 @@ def welcome(request, tableauId=None):
         "utilisateurs": userList
     }
 
-    return render(request, 'projet/index.html', context)
+    return render(request, 'projet/tableaux.html', context)
     
 # Connexion et inscription
 

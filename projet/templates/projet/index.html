@@ -6,84 +6,26 @@
 
 {% block content %}
 
-<div class="gridMainPage">
-    <div class="leftPart">
-        {% if tableaux %}
-        {% for tableau in tableaux %}
-        <a href="{% url 'projet:tableau-view' tableau.id %}">{{ tableau.name }}</a>
-        {% endfor %}
-        {% else %}
-        <p>Vous n'avez aucun tableau</p>
-        {% endif %}
-
-        <form method="post" action="{% url 'projet:createNewTable' %}">
-            {% csrf_token %}
-            <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-            <textarea name="content">
-
-                </textarea>
-            <button class="button">Créer le tableau</button>
-        </form>
-        {% if tableau and is_admin %}
-        <form method="post" action="{% url 'projet:addmembers' tableau.id %}">
-            {% csrf_token %}
-            <input type="email" name="mail" required placeholder="Entrez le mail à ajouter">
-            <button class="button">Ajouter un membre</button>
-        </form>
-        {% endif %}
-    </div>
-    <div class="rightPart">
-        {% if tableau %}
-        <h1>{{ tableau.name }}</h1>
-        <p>{{ tableau.content }}</p>
-
-        <form method="post" action="{% url 'projet:createNewCategory' tableau.id %}">
-            {% csrf_token %}
-            <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-            <textarea name="content">
-
-                            </textarea>
-            <button class="button">Créer une catégorie</button>
-        </form>
-
-        <div class="categoryGestion">
-            {% for categorie in categories %}
-            <h4>{{ categorie.name }}</h4>
-            <p>{{ categorie.description }}</p>
-
-            <form method="post" action="{% url 'projet:createNewCard' tableau.id categorie.id %}">
-                {% csrf_token %}
-                <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-                <textarea name="content">
-                        </textarea>
-                <button class="button">Créer une carte</button>
-            </form>
-
-            {% if is_admin %}
-            <a href="{% url 'projet:CategoryDeletion' tableau.id categorie.id %}">Supprimer la catégorie</a>
-            {% endif %}
-
-            {% for card in categorie.cartes.all %}
-            <h5>{{ card.title }}</h5>
-            <p>{{ card.content }}</p>
-            {% if card.creator == user or is_admin %}
-                <a href="{% url 'projet:CardDeletion' tableau.id card.id %}">Supprimer la Carte</a>
-            {% endif %}
-            {% endfor %}
-            {% endfor %}
-            {% if is_admin %}
-            <a href="{% url 'projet:TableDeletion' tableau.id %}">Supprimer le tableau</a>
-
-            {% for utilisateur in utilisateurs %}
-                <p>{{ utilisateur.first_name }}</p>
-            {% endfor %}
-            {% endif %}
+<div class="rectangle">
+    <div class="innerDatas">
+        <div class="colonne-accueil">
+            <h1>Gestio</h1>
+            <h2>Organisez vos idées, carte par carte.</h2>
+            <p>Créez vos tableaux, ajoutez vos cartes et suivez l'avancement de vos projets en équipe au même endroit.</p>
         </div>
-        {% else %}
-        <p>Vous n'avez pas séléctionné de tableau</p>
-        {% endif %}
+        <div class="void">
+        </div>
+        <div class="colonne-info">
+            <div class="ligne-choix">
+                <p>Vous avez déjà un compte ?</p>
+                <a href="{% url 'projet:connexion-view' %}">Connectez-vous</a>
+            </div>
+            <div class="ligne-choix">
+                <p>Pas encore de compte ?</p>
+                <a href="{% url 'projet:inscription-view' %}" id="inscription">Inscrivez-vous</a>
+            </div>
+        </div>
     </div>
 </div>
 
-<a href="{% url 'projet:deconnexion' %}">Se déconnecter</a>
 {% endblock %}

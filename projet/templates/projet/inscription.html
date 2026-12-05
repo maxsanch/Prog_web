@@ -5,40 +5,43 @@
 {% block title %} Gestio - Inscription {% endblock %}
 
 {% block content %}
-    <body>
-        <div class="parent">
-            <div class="inscrCell">
-                <a href="index.html">
-                </a>
-                <div class="half">
-                    <form method="post" class="inscriptionForm" action="{% url 'projet:handleInscription' %}">
-                        {% csrf_token %}
-                        <p class="inscrTitle">Inscrivez vous</p>
-                        {% if error %}
-                            <p>{{ error }}</p>
-                        {% endif %}
-                        <div class="split">
-                            <input class="basicInput" type="text" name="nom" placeholder="Nom">
-                            <input class="basicInput" type="text" name="prenom" placeholder="Prénom">
-                        </div>
-                        <input class="basicInput" type="email" name="mail" placeholder="Email">
-                        <input type="password" class="basicInput" name="password" placeholder="Mot de passe">
-                        <button class="button">Créer mon compte</button>
-                    </form>
-                    <div class="sep">
-                    </div>
-                    <div class="right">
-                        <h1>Créez un comtpe pour créer vos cartes !</h1>
-                        <p>Vous avez déjà un compte ?</p>
-                        <a href="{% url 'projet:connexion-view' %}" class="button2">
-                            Connectez-vous
-                        </a>
-                    </div>
-                </div>
 
+<body>
+    <div class="rectangle">
+        <div class="innerDatas">
+            <a href="{% url 'projet:welcome-view' %}" class="croix">&times;</a>
+            <div class="colonne-form">
+                <form action="{% url 'projet:handleInscription' %}" method="post">
+                    {% csrf_token %}
+                    <h2>Inscrivez vous</h2>
+                    {% if error %}
+                    <p>{{ error }}</p>
+                    {% endif %}
+                    <div class="infos">
+                        <input type="text" id="Prenom" name="prenom" placeholder="Prénom" required>
+                        <input type="text" id="nom" name="nom" placeholder="Nom" required>
+                    </div>
+
+                    <input type="email" id="email" name="mail" placeholder="Email" placeholder="Email" required>
+
+                    <input type="password" id="password" name="password" placeholder="le mot de passe" required>
+
+                    <button class="btn-prim">Créer mon compte</button>
+
+
+                </form>
+            </div>
+            <div class="void">
+                
+            </div>
+            <div class="colonne-info">
+                <h2>Créez un compte pour <br> créer vos cartes !</h2>
+                <h3>Vous avez déjà un compte ?</h3>
+                <p><a href="{% url 'projet:connexion-view' %}">Connectez-vous</a></p>
             </div>
         </div>
-    </body>
-    </html>
-{% endblock %}
+    </div>
+</body>
 
+</html>
+{% endblock %}
