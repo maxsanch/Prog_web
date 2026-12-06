@@ -9,19 +9,24 @@
 <div class="page-cards">
     <div class="menu_gauche">
         <header>
-            <h1>Gestio</h1>
+            <h1>GESTIO</h1>
             <p>Votre interface collaborative</p>
         </header>
-
+        <div class="separator">
+        </div>
         <div class="elements_tableaux">
             <div class="my_table">
                 <h3>Mes tableaux</h3>
-                <button type="submit">+</button>
+                <div class="plus">+</div>
             </div>
             <ul>
                 {% if tableaux %}
-                {% for tableau in tableaux %}
-                <li><a href="{% url 'projet:tableau-view' tableau.id %}">{{ tableau.name }}</a></li>
+                {% for tab in tableaux %}
+                {% if tableau and tab.id == tableau.id %}
+                    <li><a class="tableLinks selectedTable" href="{% url 'projet:tableau-view' tab.id %}">{{ tab.name }}</a></li>
+                {% else %}
+                    <li><a class="tableLinks" href="{% url 'projet:tableau-view' tab.id %}">{{ tab.name }}</a></li>
+                {% endif %}
                 {% endfor %}
                 {% else %}
                 <li>Vous n'avez aucun tableau</li>
@@ -30,7 +35,7 @@
         </div>
 
         <div class="btn-actions-menu">
-            <button type="submit" class="btn-prim btn-menu-gauche">Créer un tableau</button>
+            <div id="tableCreate" class="btn-prim btn-menu-gauche">Créer un tableau</div>
             <a class="btn-prim btn-menu-gauche" href="{% url 'projet:deconnexion' %}">Se déconnecter</a>
         </div>
     </div>
@@ -40,34 +45,30 @@
     <div class="colonne">
         <div class="topPageTableau">
             {% if tableau %}
-            <h1>{{ tableau.name }}</h1>
-            <p>{{ tableau.content }}</p>
-
             <div class="barre_haut">
-                <button type="button" class="btn-membre">
-                    <img src="{% static 'projet/icons/user-plus.svg' %}" alt="">
-                </button>
-                <button type="button" class="btn-membre">
-                    <img src="{% static 'projet/icons/users.svg' %}" alt="">
-                </button>
+                <h1>{{ tableau.name }}</h1>
+                <div class="rightBarre">
+                    {% if is_admin %}
+                    <div class="btn-membre">
+                        <img src="{% static 'projet/icons/user-plus.svg' %}" alt="">
+                    </div>
+                    {% endif %}
+                    <div id="showMembers" class="btn-membre">
+                        <img src="{% static 'projet/icons/users.svg' %}" alt="">
+                    </div>
+                    <div id="AddCategoriePlus" class="btn-membre">
+                        <img src="{% static 'projet/icons/plus.svg' %}" alt="">
+                    </div>
+                </div>
             </div>
+            <p>{{ tableau.content }}</p>
         </div>
         <div class="zone_tableaux">
             {% for categorie in categories %}
             <div class="liste">
                 <div class="header_liste">
                     <h3>{{ categorie.name }}</h3>
-                    <button type="button" class="btn-icone">&#9998;</button>
-                    <!-- {% if is_admin %}
-                    <a href="{% url 'projet:CategoryDeletion' tableau.id categorie.id %}">Supprimer la catégorie</a>
-                    {% endif %} -->
-                    <!-- <form method="post" action="{% url 'projet:createNewCard' tableau.id categorie.id %}">
-                        {% csrf_token %}
-                        <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-                        <textarea name="content">
-                                </textarea>
-                        <button class="button">Créer une carte</button>
-                    </form> -->
+                    <div class="btn-icone">&#9998;</div>
                 </div>
                 <p>{{ categorie.description }}</p>
 
@@ -77,108 +78,75 @@
 
                         <div class="header_card">
                             <h4>{{ card.title }}</h4>
-                            <button type="button" class="btn-icone">&#9998;</button>
+                            <div type="button" class="btn-icone">&#9998;</div>
                         </div>
                         <p>
                             {{ card.content }}
                         </p>
-                        <!-- {% if card.creator == user or is_admin %}
-                            <a href="{% url 'projet:CardDeletion' tableau.id card.id %}">Supprimer la Carte</a>
-                        {% endif %} -->
-
+                        {% if card.creator == user or is_admin %}
+                            <a class="danger" href="{% url 'projet:CardDeletion' tableau.id card.id %}">Supprimer</a>
+                        {% endif %}
                     </div>
                     {% endfor %}
                 </div>
-
-                <button type="button" class="btn-prim">Créer une carte</button>
+                <form id="create-{{ categorie.id }}" method="post" class="formulaireTableaux hidden" action="{% url 'projet:createNewCard' tableau.id categorie.id %}">
+                    {% csrf_token %}
+                    <input type="text" name="name" required placeholder="Entrez le nom de la carte">
+                    <textarea name="content" placeholder="Entrez le contenu de la carte"></textarea>
+                    <button class="btn-prim">Créer une carte</button>
+                </form>
+                <div class="btn-prim showCardForm" id="{{ categorie.id }}">Créer une carte</div>
             </div>
             {% endfor %}
         </div>
-
+            {% if is_admin %}
+            <a href="{% url 'projet:TableDeletion' tableau.id %}" class="TableauDeletion">Supprimer le tableau</a>
+            {% endif %}
         {% else %}
-        <p>Vous n'avez pas de tableaux ouverts</p>
+        <div class="CentrerPar">Vous n'avez pas de tableaux ouverts.</div>
         {% endif %}
     </div>
 </div>
 
-<!-- <div class="gridMainPage">
-    <div class="leftPart">
-        {% if tableaux %}
-        {% for tableau in tableaux %}
-        <a href="{% url 'projet:tableau-view' tableau.id %}">{{ tableau.name }}</a>
-        {% endfor %}
-        {% else %}
-        <p>Vous n'avez aucun tableau</p>
-        {% endif %}
+<div class="formulaireTableaux hidden" id="members">
+    {% if utilisateurs %}
+    <p class="TitleUser">Utilisateurs :</p>
+    {% for utilisateur in utilisateurs %}
+        <p class="user"> - {{ utilisateur.first_name }}</p>
+    {% endfor %}
+    {% else %}
+        <p class="user">Aucun utilisateurs</p>
+    {% endif %}
+</div>
 
-        <form method="post" action="{% url 'projet:createNewTable' %}">
-            {% csrf_token %}
-            <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-            <textarea name="content">
+<div class="cache"></div>
 
-                </textarea>
-            <button class="button">Créer le tableau</button>
-        </form>
-        {% if tableau and is_admin %}
-        <form method="post" action="{% url 'projet:addmembers' tableau.id %}">
-            {% csrf_token %}
-            <input type="email" name="mail" required placeholder="Entrez le mail à ajouter">
-            <button class="button">Ajouter un membre</button>
-        </form>
-        {% endif %}
-    </div>
-    <div class="rightPart">
-        {% if tableau %}
-        <h1>{{ tableau.name }}</h1>
-        <p>{{ tableau.content }}</p>
+{% if tableau %}
+<form id="AddCategorie" class="formulaireTableaux hidden" method="post" action="{% url 'projet:createNewCategory' tableau.id %}">
+    {% csrf_token %}
+    <div class="CloseForm">x</div>
+    <input type="text" name="name" required placeholder="Entrez le nom de la catégorie">
+    <textarea name="content" placeholder="Entrez la description de la catégorie ici" rows="10">
+    </textarea>
+    <button class="btn-prim">Créer une catégorie</button>
+</form>
+{% endif %}
 
-        <form method="post" action="{% url 'projet:createNewCategory' tableau.id %}">
-            {% csrf_token %}
-            <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-            <textarea name="content">
+<form class="formulaireTableaux hidden" id="tableauCreator" method="post" action="{% url 'projet:createNewTable' %}">
+{% csrf_token %}
+<div class="CloseForm">x</div>
+<div class="formTitle">Créer un tableau</div>
+<input type="text" name="name" required placeholder="Entrez le nom du tableau">
+<textarea name="content" placeholder="Entrez la description du tableau ici" rows="10">
+</textarea>
+<button class="btn-prim">Créer le tableau</button>
+</form>
 
-                            </textarea>
-            <button class="button">Créer une catégorie</button>
-        </form>
-
-        <div class="categoryGestion">
-            {% for categorie in categories %}
-            <h4>{{ categorie.name }}</h4>
-            <p>{{ categorie.description }}</p>
-
-            <form method="post" action="{% url 'projet:createNewCard' tableau.id categorie.id %}">
-                {% csrf_token %}
-                <input type="text" name="name" required placeholder="Entrez le nom du tableau">
-                <textarea name="content">
-                        </textarea>
-                <button class="button">Créer une carte</button>
-            </form>
-
-            {% if is_admin %}
-            <a href="{% url 'projet:CategoryDeletion' tableau.id categorie.id %}">Supprimer la catégorie</a>
-            {% endif %}
-
-            {% for card in categorie.cartes.all %}
-            <h5>{{ card.title }}</h5>
-            <p>{{ card.content }}</p>
-            {% if card.creator == user or is_admin %}
-                <a href="{% url 'projet:CardDeletion' tableau.id card.id %}">Supprimer la Carte</a>
-            {% endif %}
-            {% endfor %}
-            {% endfor %}
-            {% if is_admin %}
-            <a href="{% url 'projet:TableDeletion' tableau.id %}">Supprimer le tableau</a>
-
-            {% for utilisateur in utilisateurs %}
-                <p>{{ utilisateur.first_name }}</p>
-            {% endfor %}
-            {% endif %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="notification {{ message.tags }}">
+            {{ message }}
         </div>
-        {% else %}
-        <p>Vous n'avez pas séléctionné de tableau</p>
-        {% endif %}
-    </div>
-</div>
-
-<a href="{% url 'projet:deconnexion' %}">Se déconnecter</a> -->
+    {% endfor %}
+{% endif %}
 {% endblock %}

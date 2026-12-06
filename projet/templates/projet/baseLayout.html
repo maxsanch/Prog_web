@@ -10,11 +10,12 @@
     {% block styles %}
         <link rel="stylesheet" href="{% static 'projet/style.css' %}">
     {% endblock %}
-    {% block js %}
-        <script type="text/javascript" src="{% static 'projet/script.js' %}"></script>
-    {% endblock %}
 </head>
 <body>
     {% block content %} {% endblock %}
+
+    {% block js %}
+        <script type="text/javascript" src="{% static 'projet/script.js' %}"></script>
+    {% endblock %}
 </body>
 </html>

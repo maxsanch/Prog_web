@@ -15,7 +15,7 @@
                     {% csrf_token %}
                     <h2>Inscrivez vous</h2>
                     {% if error %}
-                    <p>{{ error }}</p>
+                    <p class="error">{{ error }}</p>
                     {% endif %}
                     <div class="infos">
                         <input type="text" id="Prenom" name="prenom" placeholder="Prénom" required>
@@ -32,7 +32,7 @@
                 </form>
             </div>
             <div class="void">
-                
+
             </div>
             <div class="colonne-info">
                 <h2>Créez un compte pour <br> créer vos cartes !</h2>

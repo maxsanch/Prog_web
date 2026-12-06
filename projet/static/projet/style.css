@@ -6,6 +6,7 @@
     --color-accent2: #F5F5F5;
     --color-radial: #BD7ED9;
     --color-background: #040410;
+    --text-color: #1D1D1D;
     --color-title: #f9f6f9;
     --color-text: #595252;
     --color-liste: linear-gradient(to bottom right, rgba(255, 255, 255, 0.4), rgba(151, 125, 255, 0.4));
@@ -14,10 +15,37 @@
     --degrade-bouton: linear-gradient(to right, var(--color-accent), var(--color-accent2));
 }
 
+@font-face {
+    font-family: Montserrat;
+    src: url(../projet/Montserrat-VariableFont_wght.ttf);
+}
+
+a {
+    color: white;
+    text-decoration: None;
+}
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+.error {
+    color: rgb(249, 61, 61);
+}
+
+.tableLinks {
+    color: var(--color-text);
+    transition: 0.2s ease-in;
+}
+
+.tableLinks:hover {
+    color: white;
+}
+
+.selectedTable {
+    color: white;
 }
 
 body{
@@ -25,14 +53,19 @@ body{
     align-items: center;
     justify-content: center;
     height: 100vh;
+    color: white;
     background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
     flex-direction: column;
-    font-family: sans-serif;
+    font-family: Montserrat;
+}
+
+.menu_gauche header p {
+    font-weight: 300;
 }
 
 .rectangle{
     border-radius: 20px;
-    font: 1em sans-serif;
+    font: 1em;
     width: 75%;
     height: 500px;
     background-color: var(--color-background);
@@ -40,6 +73,25 @@ body{
     display: flex;
     align-items: center;
     flex-direction: column;
+}
+
+.topPageTableau {
+    width: 95%;
+    margin: auto;
+    margin-bottom: 0;
+    margin-top: 10px;
+}
+
+.rectangle::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    right: -1px;
+    left: -1px;
+    border-radius: 20px;
+    z-index: -1;
+    background: linear-gradient(45deg, var(--color-accent2), var(--color-accent));
 }
 
 .innerDatas {
@@ -101,13 +153,19 @@ input::placeholder{
 }
 
 .btn-prim {
-    padding: 8px;
-    padding-inline: 20px;
     border: 2px;
     border-radius: 8px;
-    background-image: linear-gradient(to right,var(--color-accent), var(--color-accent2) );
-    font-size: 15px;
-    font-weight: bold;
+    padding: 7px;
+    font-family: Montserrat;
+    text-align: center;
+    color: var(--color-background);
+    background: linear-gradient(to right,var(--color-accent), var(--color-accent2) );
+    font-weight: 500;
+    transition: 0.2s ease-in;
+}
+
+.btn-prim:hover {
+    transform: translateY(-4px);
 }
 
 .colonne-info {
@@ -202,10 +260,16 @@ input::placeholder{
 
 .page-cards{
     display: grid;
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: 270px 1fr;
     align-items: stretch;
     min-height: 100vh;
     min-width: 100%;
+}
+
+.separator {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
 }
 
 .page-cards .menu_gauche{
@@ -216,8 +280,6 @@ input::placeholder{
     font-weight: bold;
     color: var(--color-accent2);
     align-self: flex-start;
-    border-bottom: 1px dashed var(--color-accent);
-    padding-bottom: 15px;
 }
 
 .menu_gauche{
@@ -239,6 +301,7 @@ input::placeholder{
 
 .btn-menu-gauche{
     width: 80%;
+    margin: auto;
     padding: 7px 10px;
 }
 
@@ -253,6 +316,7 @@ input::placeholder{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    color: white;
 }
 
 .my_table h3{
@@ -280,8 +344,8 @@ input::placeholder{
 }
 
 .elements_tableaux ul{
-    max-height: 200px;
-    overflow-y: auto;
+    max-height: 500px;
+    overflow-y: scroll;
     scrollbar-width: thin;
     scrollbar-color: var(--color-accent) rgba(255, 255, 255, 0.1);
     mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
@@ -289,15 +353,18 @@ input::placeholder{
 
 .zone_tableaux{
     display: flex;
-    gap: 20px;
     align-items: flex-start;
-    overflow-x: auto;
-    flex-grow: 1;
-    min-height: 0;
-    overflow-y: auto;
+    gap: 20px;
+    min-height: 86vh;
+    padding-bottom: 50px;
+    flex-wrap: nowrap;
+    overflow-x: scroll;
     scrollbar-width: thin;
     scrollbar-color: var(--color-accent) rgba(255, 255, 255, 0.1);
-    padding: 20px 30px;
+    width: 95%;
+    margin: auto;
+    margin-top: 20px;
+    color: var(--text-color);
 }
 
 .liste{
@@ -305,11 +372,16 @@ input::placeholder{
     padding: 20px;
     display: flex;
     flex-direction: column;
+    max-height: 100%;
     gap: 20px;
     border-radius: 10px;
     width: 280px;
     box-shadow: var(--ombre);
     flex-shrink: 0;
+}
+
+.header_liste h3 {
+    font-weight: 800;
 }
 
 .header_liste{
@@ -330,11 +402,46 @@ input::placeholder{
     gap: 20px;
 }
 
+.TitleUser {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.user {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.danger {
+    background: rgb(142, 7, 7);
+    text-align: center;
+    padding: 7px;
+    border-radius: 4px;
+    display: block;
+    transition: 0.2s ease-in-out;
+}
+
+.danger:hover {
+    transform: translateY(-5px);
+}
+
 .card{
     background-color: var(--color-card);
     padding: 20px;
     border-radius: 10px;
     box-shadow: var(--ombre);
+}
+
+.card p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.CentrerPar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
 }
 
 .btn-icone{
@@ -343,18 +450,26 @@ input::placeholder{
     cursor: pointer;
 }
 
+.liste .btn-prim {
+    padding: 7px 10px;
+}
+
 .colonne{
     min-width: 0;
     display: flex;
     flex-direction: column;
 }
 
+.rightBarre {
+    gap: 10px;
+    display: flex;
+    align-items: center;
+}
+
 .barre_haut{
     display: flex;
-    justify-content: flex-end ;
-    gap: 10px;
-    margin-top: 10px;
-    padding: 10px 30px;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .btn-membre{
@@ -367,4 +482,85 @@ input::placeholder{
     align-items: center;
     cursor: pointer;
     border: none;
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.show {
+    display: flex !important;
+    opacity: 1 !important;
+}
+
+.plus {
+    cursor: pointer;
+}
+
+.CloseForm {
+    cursor: pointer;
+    width: fit-content;
+}
+
+.cache {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.702);
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    bottom: 0;
+    width: 100%;
+    display: none;
+    opacity: 0;
+}
+
+.formulaireTableaux {
+    z-index: 1001;
+    position: fixed;
+    flex-direction: column;
+    background: var(--color-background);
+    padding: 20px;
+    padding-inline: 40px;
+    border: solid 1px white;
+    border-radius: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.formTitle {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.formulaireTableaux input::placeholder {
+    color: white;
+}
+
+textarea {
+    background-color: var(--color-background);
+    color: white;
+    border: solid 1px white;
+    border-radius: 14px;
+    resize: none;
+    padding: 10px;
+    padding-inline: 20px;
+    font-family: Montserrat;
+}
+
+.TableauDeletion {
+    background: rgb(142, 7, 7);
+    padding: 7px 15px;
+    position: fixed;
+    border-radius: 4px;
+    right: 10px;
+    bottom: 10px;
+    transition: 0.4s ease-in-out;
+}
+
+.TableauDeletion:hover {
+    transform: translateY(-4px);
+    
 }

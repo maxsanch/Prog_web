@@ -6,6 +6,7 @@ from django.http import HttpResponse, HttpResponseRedirect, Http404
 from django.template import Template, Context
 from django.contrib.auth import logout
 from django.urls import reverse
+from django.contrib import messages
 
 from .models import Categorie, Tableau, Utilisateur, Card, Membership
 
@@ -44,9 +45,7 @@ def welcome(request, tableauId=None):
         tableau = get_object_or_404(Tableau, id=tableauId, users__id=user.id)
         categories = tableau.categories.all()
         is_admin=is_admin_tab(user, tableau)
-    
-        if is_admin is True:
-            userList = tableau.users.all()
+        userList = tableau.users.all()
 
     context = {
         'user': user,
@@ -62,15 +61,30 @@ def welcome(request, tableauId=None):
 # Connexion et inscription
 
 def connexion(request):
+    # anti douilleurs (même si il ne devrait rien faire de dangereux en mettant /connexion dans l'URL)
+    user = get_current_user(request)
+    if user is not None:
+        return redirect("projet:welcome-view")
+
     return render(request, 'projet/connexion.html')
+
 def inscription(request):
+    user = get_current_user(request)
+    if user is not None:
+        return redirect("projet:welcome-view")
+
     return render(request, 'projet/inscription.html')
 
 def handleConnexion(request):
     email = request.POST.get("mail")
     password = request.POST.get("password")
 
-    user = Utilisateur.objects.get(email=email)
+    try:
+        user = Utilisateur.objects.get(email=email)
+    except Utilisateur.DoesNotExist:
+        return render(request, "projet/connexion.html", {
+            "error": "Cet utilisateur n'existe pas."
+        })
 
     if user and check_password(password, user.password):
         request.session.cycle_key()
@@ -114,7 +128,7 @@ def deconnexion(request):
 def createNewTable(request):
     user = get_current_user(request)
     if user is None:
-        return redirect('projet:connexion-view')
+        return redirect('projet:welcome-view')
 
     formname = request.POST.get('name')
     formcontent = request.POST.get('content')
@@ -135,7 +149,7 @@ def createNewTable(request):
 def createNewCategory(request, tableauId):
     user = get_current_user(request)
     if user is None:
-        return redirect('projet:connexion-view')
+        return redirect('projet:welcome-view')
     tableau = get_object_or_404(Tableau, id=tableauId, users__id=user.id)
 
     Categorie.objects.create(
@@ -151,7 +165,7 @@ def createNewCard(request, CategorieId, tableauId):
     user = get_current_user(request)
 
     if user is None:
-        return redirect('projet:connexion-view')
+        return redirect('projet:welcome-view')
     
     tableau = get_object_or_404(Tableau, id=tableauId, users=user)
 
@@ -169,19 +183,20 @@ def createNewCard(request, CategorieId, tableauId):
 def addmembers(request, tableauId):
     current_user = get_current_user(request)
     if current_user is None:
-        return redirect('projet:connexion-view')
+        return redirect('projet:welcome-view')
 
     tableau = get_object_or_404(Tableau, id=tableauId, users=current_user)
+
     if not is_admin_tab(current_user, tableau):
         return redirect('projet:tableau-view', tableauId)
     
+    try:
+        new_user = Utilisateur.objects.get(email=request.POST.get('mail'))
+    except Utilisateur.DoesNotExist:
+        messages.error(request, "L'utilisateur n'existe pas.")
+        return redirect('projet:tableau-view', tableauId)
 
-    new_user = get_object_or_404(
-        Utilisateur,
-        email=request.POST.get('mail')
-    )
-
-    Membership.objects.get_or_create(
+    membership, created = Membership.objects.get_or_create(
         user=new_user,
         tableau=tableau,
         defaults={
@@ -189,13 +204,18 @@ def addmembers(request, tableauId):
         }
     )
 
+    if created:
+        messages.success(request, "Utilisateur ajouté.")
+    else:
+        messages.warning(request, "Cet utilisateur est déjà membre.")
+
     return redirect('projet:tableau-view', tableauId)
 
 def TableDeletion(request, tableauId):
     user = get_current_user(request)
 
     if user is None:
-        return redirect('projet:connexion-view')
+        return redirect('projet:welcome-view')
 
     tableau = get_object_or_404(Tableau, id=tableauId, users=user)
 
@@ -209,7 +229,7 @@ def CategoryDeletion(request, tableauId, CategorieId):
     user = get_current_user(request)
 
     if user is None:
-        return redirect('projet:connexion-view')
+        return redirect('projet:welcome-view')
 
     tableau = get_object_or_404(Tableau, id=tableauId, users=user)
     categorie = get_object_or_404(Categorie, id=CategorieId, creator_id=user)
@@ -224,7 +244,7 @@ def CardDeletion(request, tableauId, cardId):
     user = get_current_user(request)
 
     if user is None:
-        return redirect('projet:connexion-view')
+        return redirect('projet:welcome-view')
 
     carte = get_object_or_404(Card, id=cardId, creator=user)
     
