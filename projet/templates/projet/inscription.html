@@ -10,6 +10,10 @@
     <div class="rectangle">
         <div class="innerDatas">
             <a href="{% url 'projet:welcome-view' %}" class="croix">&times;</a>
+            <button type="button" id="toggleTheme" class="btn-membre theme-corner">
+                <img src="{% static 'projet/icons/sun.svg' %}" alt="" class="icon-sun">
+                <img src="{% static 'projet/icons/moon.svg' %}" alt="" class="icon-moon">
+            </button>
             <div class="colonne-form">
                 <form action="{% url 'projet:handleInscription' %}" method="post">
                     {% csrf_token %}

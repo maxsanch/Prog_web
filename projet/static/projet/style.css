@@ -505,6 +505,12 @@ input::placeholder{
     border: none;
 }
 
+.theme-corner {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+}
+
 .hidden {
     display: none;
     opacity: 0;

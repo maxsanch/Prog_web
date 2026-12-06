@@ -1,16 +1,16 @@
 // script peermettant l'ouverture ou la fermeture des formulaires
 
 // la verification permet d'éviter de tout bloquer si la div n'est pas la (cela ne devrait pas arriver, mais soyons prudents)
-document.querySelector('#tableCreate').addEventListener("click", showFormTab)
-document.querySelector('.plus').addEventListener("click", showFormTab)
-document.querySelector('#AddCategoriePlus').addEventListener("click", showFormCat)
+document.querySelector('#tableCreate')?.addEventListener("click", showFormTab)
+document.querySelector('.plus')?.addEventListener("click", showFormTab)
+document.querySelector('#AddCategoriePlus')?.addEventListener("click", showFormCat)
 
 function showFormTab () {
     document.querySelector('#tableauCreator').classList.add("show")
     document.querySelector('.cache').classList.add("show")
 }
 
-document.querySelector('.cache').addEventListener("click", closeAll)
+document.querySelector('.cache')?.addEventListener("click", closeAll)
 document.querySelectorAll(".CloseForm").forEach(e => {
     e.addEventListener("click", closeAll)
 })
@@ -36,7 +36,7 @@ function showCardForm() {
     document.querySelector('.cache').classList.add("show")
 }
 
-document.querySelector('#showMembers').addEventListener("click", showMembers)
+document.querySelector('#showMembers')?.addEventListener("click", showMembers)
 
 function showMembers () {
     document.querySelector("#members").classList.add("show")
