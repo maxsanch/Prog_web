@@ -1,18 +1,39 @@
 :root {
-    /* Couleurs principales */
-    --color-primary: #151414;
-    --color-secondary: #00033D;
-    --color-accent: #977DFF;
-    --color-accent2: #F5F5F5;
-    --color-radial: #BD7ED9;
-    --color-background: #040410;
-    --text-color: #1D1D1D;
-    --color-title: #f9f6f9;
-    --color-text: #595252;
-    --color-liste: linear-gradient(to bottom right, rgba(255, 255, 255, 0.4), rgba(151, 125, 255, 0.4));
-    --color-card: #D9D9D9;
-    --ombre: 0 4px 4px rgba(0, 0, 0, 0.25);
-    --degrade-bouton: linear-gradient(to right, var(--color-accent), var(--color-accent2));
+    color-scheme: dark;   /* sombre */
+
+    /* Backgrounds */
+    --bg-start:        light-dark(#F6F4FC, #151414);
+    --bg-end:          light-dark(#E4DDFB, #00033D);
+    --surface:         light-dark(#FFFFFF, #040410);
+    --surface-card:    light-dark(#FFFFFF, #D9D9D9);
+    --overlay:         light-dark(rgba(26, 21, 48, 0.4), rgba(0, 0, 0, 0.7));
+
+    /* Text */
+    --text:            light-dark(#1A1530, #F5F5F5);
+    --text-muted:      light-dark(#6B6680, #595252);   /* textes discrets */
+    --text-card:       light-dark(#1A1530, #1D1D1D);
+    --text-on-button:  light-dark(#1A1530, #040410);   /* texte sur les boutons en dégradé */
+    --accent-text:     light-dark(#6B4FE0, #F5F5F5);   /* texte du bouton à contour */
+
+    /* Borders & accents */
+    --border:          light-dark(#D8CFF7, #F5F5F5);
+    --accent:          #977DFF;
+    --gradient-end:    light-dark(#DCD3FF, #F5F5F5);
+    --scrollbar-track: light-dark(rgba(26, 21, 48, 0.1), rgba(255, 255, 255, 0.1));
+
+    /* States */
+    --error:           rgb(249, 61, 61);
+    --danger:          rgb(142, 7, 7);
+
+    /* Composed */
+    --list-bg:         linear-gradient(to bottom right, rgba(255, 255, 255, 0.4), rgba(151, 125, 255, 0.4));
+    --shadow:          0 4px 4px rgba(0, 0, 0, 0.25);
+    --button-gradient: linear-gradient(to right, var(--accent), var(--gradient-end));
+}
+
+.light {
+    /*  couleurs clair */
+    color-scheme: light;
 }
 
 @font-face {
@@ -21,7 +42,7 @@
 }
 
 a {
-    color: white;
+    color: var(--text);
     text-decoration: None;
 }
 
@@ -32,20 +53,20 @@ a {
 }
 
 .error {
-    color: rgb(249, 61, 61);
+    color: var(--error);
 }
 
 .tableLinks {
-    color: var(--color-text);
+    color: var(--text-muted);
     transition: 0.2s ease-in;
 }
 
 .tableLinks:hover {
-    color: white;
+    color: var(--text);
 }
 
 .selectedTable {
-    color: white;
+    color: var(--text);
 }
 
 body{
@@ -53,8 +74,8 @@ body{
     align-items: center;
     justify-content: center;
     height: 100vh;
-    color: white;
-    background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+    color: var(--text);
+    background-image: linear-gradient(to right, var(--bg-start), var(--bg-end));
     flex-direction: column;
     font-family: Montserrat;
 }
@@ -68,7 +89,7 @@ body{
     font: 1em;
     width: 75%;
     height: 500px;
-    background-color: var(--color-background);
+    background-color: var(--surface);
     position: relative;
     display: flex;
     align-items: center;
@@ -91,7 +112,7 @@ body{
     left: -1px;
     border-radius: 20px;
     z-index: -1;
-    background: linear-gradient(45deg, var(--color-accent2), var(--color-accent));
+    background: linear-gradient(45deg, var(--border), var(--accent));
 }
 
 .innerDatas {
@@ -106,14 +127,14 @@ body{
     position: absolute;
     top: 30px;
     left: 30px;
-    color: var(--color-title);
+    color: var(--text);
     font-size: 30px;
     text-decoration: none;
 }
 
 .croix:hover{
     cursor: pointer;
-    color: var(--color-accent2);
+    color: var(--accent);
 }
 
 .colonne-form{
@@ -129,21 +150,21 @@ form {
 }
 
 form h2{
-    color: var(--color-title);
+    color: var(--text);
 }
 
 input{
-    border: 1px solid var(--color-accent2);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background-color: var(--color-background);
+    background-color: var(--surface);
     height: 10px;
     font-size: 15px;
     padding: 20px;
-    color: var(--color-accent2);
+    color: var(--text);
 }
 
 input::placeholder{
-    color: var(--color-accent);
+    color: var(--accent);
 }
 
 .infos{
@@ -158,8 +179,8 @@ input::placeholder{
     padding: 7px;
     font-family: Montserrat;
     text-align: center;
-    color: var(--color-background);
-    background: linear-gradient(to right,var(--color-accent), var(--color-accent2) );
+    color: var(--text-on-button);
+    background: var(--button-gradient);
     font-weight: 500;
     transition: 0.2s ease-in;
 }
@@ -181,16 +202,16 @@ input::placeholder{
 }
 
 .void {
-    background: linear-gradient(transparent, white, transparent);
+    background: linear-gradient(transparent, var(--border), transparent);
 }
 
 .colonne-info a {
-    color: var(--color-background);
+    color: var(--text-on-button);
     text-decoration: none;
     border-radius: 20px;
     padding: 5px;
     padding-inline: 40px;
-    background-image: linear-gradient(to right, var(--color-accent), var(--color-accent2) 150%);
+    background-image: linear-gradient(to right, var(--accent), var(--gradient-end) 150%);
     font-weight: bold;
     transition: 0.5s ease-in-out;
 }
@@ -201,14 +222,14 @@ input::placeholder{
 
 .colonne-info h2{
     display: flex;
-    color: var(--color-accent2);
+    color: var(--text);
     justify-content: center;
     margin-bottom: 100px;
 }
 
 .colonne-info h3{
     display: flex;
-    color: var(--color-accent2);
+    color: var(--text);
     justify-content: center;
 }
 
@@ -224,16 +245,16 @@ input::placeholder{
 }
 
 .colonne-accueil h1{
-    color: var(--color-title);
+    color: var(--text);
 }
 
 .colonne-accueil h2{
-    color: var(--color-accent2);
+    color: var(--text);
     font-size: 50px;
 }
 
 .colonne-accueil p{
-    color: var(--color-text);
+    color: var(--text-muted);
 }
 
 .ligne-choix{
@@ -246,16 +267,16 @@ input::placeholder{
 .ligne-choix p:first-child{
     font-size: 20px;
     font-weight: bold;
-    color: var(--color-accent2);
+    color: var(--text);
 }
 
 #inscription {
     border: 2px solid transparent;
     border-radius: 20px;
-    color: var(--color-accent2);
+    color: var(--accent-text);
     background:
-        linear-gradient(var(--color-background), var(--color-background)) padding-box,
-        linear-gradient(to right, var(--color-accent2) 0%, var(--color-accent) 50%, var(--color-accent) 100%) border-box;
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(to right, var(--gradient-end) 0%, var(--accent) 50%, var(--accent) 100%) border-box;
 }
 
 .page-cards{
@@ -269,16 +290,16 @@ input::placeholder{
 .separator {
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 
 .page-cards .menu_gauche{
-    background-color: var(--color-background);
+    background-color: var(--surface);
 }
 
 .menu_gauche header{
     font-weight: bold;
-    color: var(--color-accent2);
+    color: var(--text);
     align-self: flex-start;
 }
 
@@ -287,7 +308,7 @@ input::placeholder{
     flex-direction: column;
     padding: 10px 15px;
     gap: 20px;
-    border-right: 1px solid var(--color-accent2);
+    border-right: 1px solid var(--border);
 }
 
 .btn-actions-menu{
@@ -306,7 +327,7 @@ input::placeholder{
 }
 
 .elements_tableaux{
-    color: var(--color-text);
+    color: var(--text-muted);
     display: flex;
     flex-direction: column;
     gap: 15px;
@@ -316,7 +337,7 @@ input::placeholder{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: white;
+    color: var(--text);
 }
 
 .my_table h3{
@@ -326,7 +347,7 @@ input::placeholder{
 .my_table button{
     background: none;
     border: none;
-    color: var(--color-text);
+    color: var(--text-muted);
     cursor: pointer;
 }
 
@@ -338,7 +359,7 @@ input::placeholder{
 }
 
 .elements_tableaux ul li:hover{
-    color: var(--color-accent2);
+    color: var(--text);
     cursor: pointer;
     text-underline-offset: 4px;
 }
@@ -347,7 +368,7 @@ input::placeholder{
     max-height: 500px;
     overflow-y: scroll;
     scrollbar-width: thin;
-    scrollbar-color: var(--color-accent) rgba(255, 255, 255, 0.1);
+    scrollbar-color: var(--accent) var(--scrollbar-track);
     mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
 }
 
@@ -360,15 +381,15 @@ input::placeholder{
     flex-wrap: nowrap;
     overflow-x: scroll;
     scrollbar-width: thin;
-    scrollbar-color: var(--color-accent) rgba(255, 255, 255, 0.1);
+    scrollbar-color: var(--accent) var(--scrollbar-track);
     width: 95%;
     margin: auto;
     margin-top: 20px;
-    color: var(--text-color);
+    color: var(--text-card);
 }
 
 .liste{
-    background: var(--color-liste);
+    background: var(--list-bg);
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -376,7 +397,7 @@ input::placeholder{
     gap: 20px;
     border-radius: 10px;
     width: 280px;
-    box-shadow: var(--ombre);
+    box-shadow: var(--shadow);
     flex-shrink: 0;
 }
 
@@ -413,7 +434,7 @@ input::placeholder{
 }
 
 .danger {
-    background: rgb(142, 7, 7);
+    background: var(--danger);
     text-align: center;
     padding: 7px;
     border-radius: 4px;
@@ -426,10 +447,10 @@ input::placeholder{
 }
 
 .card{
-    background-color: var(--color-card);
+    background-color: var(--surface-card);
     padding: 20px;
     border-radius: 10px;
-    box-shadow: var(--ombre);
+    box-shadow: var(--shadow);
 }
 
 .card p {
@@ -476,7 +497,7 @@ input::placeholder{
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: var(--degrade-bouton);
+    background: var(--button-gradient);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -505,7 +526,7 @@ input::placeholder{
 
 .cache {
     position: fixed;
-    background: rgba(0, 0, 0, 0.702);
+    background: var(--overlay);
     top: 0;
     left: 0;
     right: 0;
@@ -520,10 +541,10 @@ input::placeholder{
     z-index: 1001;
     position: fixed;
     flex-direction: column;
-    background: var(--color-background);
+    background: var(--surface);
     padding: 20px;
     padding-inline: 40px;
-    border: solid 1px white;
+    border: solid 1px var(--border);
     border-radius: 20px;
     top: 50%;
     left: 50%;
@@ -536,13 +557,13 @@ input::placeholder{
 }
 
 .formulaireTableaux input::placeholder {
-    color: white;
+    color: var(--text-muted);
 }
 
 textarea {
-    background-color: var(--color-background);
-    color: white;
-    border: solid 1px white;
+    background-color: var(--surface);
+    color: var(--text);
+    border: solid 1px var(--border);
     border-radius: 14px;
     resize: none;
     padding: 10px;
@@ -551,7 +572,7 @@ textarea {
 }
 
 .TableauDeletion {
-    background: rgb(142, 7, 7);
+    background: var(--danger);
     padding: 7px 15px;
     position: fixed;
     border-radius: 4px;
@@ -562,5 +583,17 @@ textarea {
 
 .TableauDeletion:hover {
     transform: translateY(-4px);
-    
+}
+
+
+/* Changement de theme */
+.icon-moon {
+    display: none;
+}
+
+.light .icon-sun {
+    display: none;
+}
+.light .icon-moon {
+    display: block;
 }

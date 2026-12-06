@@ -42,3 +42,20 @@ function showMembers () {
     document.querySelector("#members").classList.add("show")
     document.querySelector('.cache').classList.add("show")
 }
+
+const bouton = document.getElementById("toggleTheme");
+const html = document.documentElement;
+
+if (localStorage.getItem("theme") === "light") {
+    html.classList.add("light");
+}
+
+function toggleTheme() {
+    if (html.classList.toggle("light")) {
+        localStorage.setItem("theme", "light");
+    } else {
+        localStorage.setItem("theme", "dark");
+    }
+}
+
+bouton.addEventListener("click", toggleTheme);

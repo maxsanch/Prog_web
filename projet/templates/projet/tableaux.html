@@ -48,6 +48,10 @@
             <div class="barre_haut">
                 <h1>{{ tableau.name }}</h1>
                 <div class="rightBarre">
+                    <button type="button" id="toggleTheme" class="btn-membre">
+                        <img src="{% static 'projet/icons/sun.svg' %}" alt="" class="icon-sun">
+                        <img src="{% static 'projet/icons/moon.svg' %}" alt="" class="icon-moon">
+                    </button>
                     {% if is_admin %}
                     <div class="btn-membre">
                         <img src="{% static 'projet/icons/user-plus.svg' %}" alt="">
