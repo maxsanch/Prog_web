@@ -16,5 +16,8 @@ urlpatterns = [
     path("TableDeletion/<int:tableauId>", views.TableDeletion, name="TableDeletion"),
     path("CategoryDeletion/<int:tableauId>/<int:CategorieId>", views.CategoryDeletion, name="CategoryDeletion"),
     path("CardDeletion/<int:tableauId>/<int:cardId>", views.CardDeletion, name="CardDeletion"),
+    path("editCard/<int:tableauId>/<int:cardId>", views.editCard, name="editCard"),
+    path("editCategorie/<int:tableauId>/<int:CategorieId>", views.editCategorie, name="editCategorie"),
+    path("editTab/<int:tableauId>", views.editTab, name="editTab"),
     path("deconnexion/", views.deconnexion, name="deconnexion"),
 ]

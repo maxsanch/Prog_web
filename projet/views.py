@@ -260,3 +260,50 @@ def CardDeletion(request, tableauId, cardId):
     
     carte.delete()
     return redirect('projet:tableau-view', tableauId)
+
+def editCard(request, tableauId, cardId):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    card = get_object_or_404(Card, id=cardId, creator_id=user)
+
+    if card:
+        card.content = request.POST.get('content')
+        card.title = request.POST.get("title")
+        card.save()
+
+    return redirect('projet:tableau-view', tableauId)
+
+def editCategorie(request, tableauId, CategorieId):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    categorie = get_object_or_404(Categorie, id=CategorieId)
+
+    tableau = get_object_or_404(Tableau, id=tableauId, users=user)
+
+    if is_admin_tab(user, tableau):
+        categorie.description = request.POST.get('content')
+        categorie.name = request.POST.get("title")
+        categorie.save()
+
+    return redirect('projet:tableau-view', tableauId)
+
+def editTab(request, tableauId):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    tableau = get_object_or_404(Tableau, id=tableauId, users=user)
+
+    if is_admin_tab(user, tableau):
+        tableau.content = request.POST.get('content')
+        tableau.name = request.POST.get("title")
+        tableau.save()
+
+    return redirect('projet:tableau-view', tableauId)
