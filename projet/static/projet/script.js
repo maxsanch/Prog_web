@@ -88,5 +88,21 @@ if (champPassword){
     champPassword.addEventListener("input", checkPassword);
 }
 
+document.querySelectorAll(".editCard")?.forEach(e => {
+    e.addEventListener("click", editCards)
+})
 
+let editForm = document.querySelector("#editCardForm")
+let editTitle = document.querySelector("#editTitle")
+let editContent = document.querySelector("#editContent")
 
+function editCards() {
+    editTitle.value = this.dataset.title
+    editForm.action = this.dataset.url
+    editContent.value = this.dataset.content
+    
+    editForm.querySelector("button").innerHTML = "Modifier "+this.dataset.title
+
+    editForm.classList.add("show")
+    document.querySelector(".cache").classList.add("show")
+}

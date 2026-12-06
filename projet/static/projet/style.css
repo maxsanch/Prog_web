@@ -579,16 +579,22 @@ textarea {
 }
 
 .TableauDeletion {
-    background: var(--danger);
-    padding: 7px 15px;
     position: fixed;
-    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
     right: 10px;
+    gap: 20px;
     bottom: 10px;
-    transition: 0.4s ease-in-out;
 }
 
-.TableauDeletion:hover {
+.TableauDeletionCol {
+    background: var(--danger);
+    padding: 7px 15px;
+    transition: 0.4s ease-in-out;
+    border-radius: 4px;
+}
+
+.TableauDeletionCol:hover {
     transform: translateY(-4px);
 }
 

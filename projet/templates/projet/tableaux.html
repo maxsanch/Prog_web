@@ -72,7 +72,9 @@
             <div class="liste">
                 <div class="header_liste">
                     <h3>{{ categorie.name }}</h3>
-                    <div class="btn-icone">&#9998;</div>
+                    {% if is_admin %}
+                    <div class="btn-icone editCard" data-title="{{ categorie.name }}" data-content="{{ categorie.description }}" data-url="{% url 'projet:editCategorie' tableau.id categorie.id %}">&#9998;</div>
+                    {% endif %}
                 </div>
                 <p>{{ categorie.description }}</p>
 
@@ -82,7 +84,9 @@
 
                         <div class="header_card">
                             <h4>{{ card.title }}</h4>
-                            <div type="button" class="btn-icone">&#9998;</div>
+                            {% if card.creator == user %}
+                            <div class="btn-icone editCard" data-title="{{ card.title }}" data-content="{{ card.content }}" data-url="{% url 'projet:editCard' tableau.id card.id %}">&#9998;</div>
+                            {% endif %}
                         </div>
                         <p>
                             {{ card.content }}
@@ -104,7 +108,10 @@
             {% endfor %}
         </div>
             {% if is_admin %}
-            <a href="{% url 'projet:TableDeletion' tableau.id %}" class="TableauDeletion">Supprimer le tableau</a>
+            <div class="TableauDeletion">
+                <div  data-title="{{ tableau.name }}" data-content="{{ tableau.content }}" data-url="{% url 'projet:editTab' tableau.id %}" class="btn-prim editCard">Modifier le tableau</div>
+                <a href="{% url 'projet:TableDeletion' tableau.id %}" class="TableauDeletionCol">Supprimer le tableau</a>
+            </div>
             {% endif %}
         {% else %}
         <div class="CentrerPar">Vous n'avez pas de tableaux ouverts.</div>
@@ -133,6 +140,16 @@
     <textarea name="content" placeholder="Entrez la description de la catégorie ici" rows="10">
     </textarea>
     <button class="btn-prim">Créer une catégorie</button>
+</form>
+
+<form id="editCardForm" class="formulaireTableaux hidden" method="post">
+    {% csrf_token %}
+    <div class="CloseForm">x</div>
+
+    <input type="text" name="title" id="editTitle" required>
+    <textarea name="content" id="editContent"></textarea>
+
+    <button class="btn-prim">Modifier la carte</button>
 </form>
 {% endif %}
 
