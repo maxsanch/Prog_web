@@ -22,3 +22,6 @@ env/
 # IDE
 .idea/
 .vscode/
+
+#PDF rapport
+rapport/*.pdf
