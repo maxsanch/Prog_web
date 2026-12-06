@@ -7,6 +7,8 @@ from django.template import Template, Context
 from django.contrib.auth import logout
 from django.urls import reverse
 from django.contrib import messages
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 
 from .models import Categorie, Tableau, Utilisateur, Card, Membership
 
@@ -104,6 +106,14 @@ def handleInscription(request):
     if Utilisateur.objects.filter(email=email).exists():
         return render(request, 'projet/inscription.html', {
             'error': 'Cette adresse email est déjà utilisée.'
+        })
+
+    # Utilise valid password de django pour éviter les mots de passes simple et court
+    try:
+        validate_password(password)
+    except ValidationError as e:
+        return render(request, 'projet/inscription.html', {
+            'error': " ".join(e.messages)
         })
 
     user = Utilisateur.objects.create(

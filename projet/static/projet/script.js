@@ -43,6 +43,8 @@ function showMembers () {
     document.querySelector('.cache').classList.add("show")
 }
 
+// fonction du changement de theme
+
 const bouton = document.getElementById("toggleTheme");
 const html = document.documentElement;
 
@@ -59,3 +61,32 @@ function toggleTheme() {
 }
 
 bouton.addEventListener("click", toggleTheme);
+
+
+// fonction pour checker la validité des mots de passes (oui il faut que l'application soit sécurisé quand
+// meme sinon c'est pas cyber...)
+
+const champPassword = document.getElementById("password");
+const ruleLength= document.getElementById("rule-length");
+const ruleMajuscule = document.getElementById("rule-majuscule");
+const ruleMinuscule = document.getElementById("rule-minuscule");
+const ruleChiffre = document.getElementById("rule-chiffre");
+const ruleCaractereSpecial = document.getElementById("rule-caractere-special");
+
+
+function checkPassword() {
+    const value = champPassword.value;
+
+    ruleLength.classList.toggle("valid", value.length >= 12)
+    ruleMajuscule.classList.toggle("valid", /[A-Z]/.test(value))
+    ruleMinuscule.classList.toggle("valid", /[a-z]/.test(value))
+    ruleChiffre.classList.toggle("valid", /[0-9]/.test(value))
+    ruleCaractereSpecial.classList.toggle("valid", /[^A-Za-z0-9]/.test(value))
+}
+
+if (champPassword){
+    champPassword.addEventListener("input", checkPassword);
+}
+
+
+

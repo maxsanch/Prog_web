@@ -24,6 +24,7 @@
     /* States */
     --error:           rgb(249, 61, 61);
     --danger:          rgb(142, 7, 7);
+    --success: rgb(4 97 4);
 
     /* Composed */
     --list-bg:         linear-gradient(to bottom right, rgba(255, 255, 255, 0.4), rgba(151, 125, 255, 0.4));
@@ -602,4 +603,18 @@ textarea {
 }
 .light .icon-moon {
     display: block;
+}
+
+.password-rules{
+    font-size: 13px;
+    color: var(--text-muted);
+    list-style-type: none;
+}
+
+.password-rules .valid {
+    color: var(--success);
+}
+
+.password-rules li {
+    transition: color 0.2s ease-in-out;
 }

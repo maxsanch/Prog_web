@@ -21,6 +21,13 @@
                     {% if error %}
                     <p class="error">{{ error }}</p>
                     {% endif %}
+                    <ul class="password-rules">
+                        <li id="rule-length">Au moins 12 caractères</li>
+                        <li id="rule-majuscule">1 Majuscule</li>
+                        <li id="rule-minuscule">1 Minuscule</li>
+                        <li id="rule-chiffre">1 Chiffre</li>
+                        <li id="rule-caractere-special">1 Caractère spécial</li>
+                    </ul>
                     <div class="infos">
                         <input type="text" id="Prenom" name="prenom" placeholder="Prénom" required>
                         <input type="text" id="nom" name="nom" placeholder="Nom" required>
