@@ -378,6 +378,7 @@ input::placeholder{
     align-items: flex-start;
     gap: 20px;
     min-height: 86vh;
+    padding: 10px;
     padding-bottom: 50px;
     flex-wrap: nowrap;
     overflow-x: scroll;
@@ -448,10 +449,18 @@ input::placeholder{
 }
 
 .card{
+    cursor: grab;
     background-color: var(--surface-card);
     padding: 20px;
     border-radius: 10px;
+    transition: 0.1s ease-in-out;
     box-shadow: var(--shadow);
+    user-select: none;
+}
+
+.card:active {
+    cursor: grabbing;
+    transform: scale(0.9);
 }
 
 .card p {
@@ -623,4 +632,22 @@ textarea {
 
 .password-rules li {
     transition: color 0.2s ease-in-out;
+}
+
+.briller {
+    transition: 0.2s linear;
+    transform: translateY(-5px);
+    box-shadow: 0px 0px 10px rgb(231, 194, 255);
+    animation: 0.5s smoothshine alternate-reverse infinite;
+}
+
+@keyframes smoothshine {
+    from {
+        transform: translateY(-5px);
+        box-shadow: 0px 0px 5px rgb(231, 194, 255);
+    }
+    to {
+        transform: translateY(0px);
+        box-shadow: 0px 0px 10px rgb(231, 194, 255);
+    }
 }

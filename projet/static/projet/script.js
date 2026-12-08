@@ -76,7 +76,6 @@ const ruleCaractereSpecial = document.getElementById("rule-caractere-special");
 
 function checkPassword() {
     const value = champPassword.value;
-
     ruleLength.classList.toggle("valid", value.length >= 12)
     ruleMajuscule.classList.toggle("valid", /[A-Z]/.test(value))
     ruleMinuscule.classList.toggle("valid", /[a-z]/.test(value))
@@ -105,4 +104,52 @@ function editCards() {
 
     editForm.classList.add("show")
     document.querySelector(".cache").classList.add("show")
+}
+
+let cartes = document.querySelectorAll(".card");
+let categories = document.querySelectorAll(".liste");
+let tabId = document.querySelector("#tableauId")?.dataset.id
+
+if(cartes && categories) {
+    cartes.forEach(carte => {
+        carte.addEventListener("dragstart", function(event) {
+            this.classList.add("deplacement");
+        })
+        carte.addEventListener("dragend", function(event) {
+            this.classList.remove("deplacement");
+        })
+    })
+
+    categories.forEach(categorie => { 
+        categorie.addEventListener("dragover", function(event) {
+            event.preventDefault();
+            categorie.classList.add("briller")
+        })
+
+        categorie.addEventListener("dragleave", function(event) {
+            categorie.classList.remove("briller")
+        })
+
+        categorie.addEventListener("drop", function(event) {
+            event.preventDefault();
+            categorie.classList.remove("briller")
+            let carteDep = document.querySelector(".deplacement");
+
+            if (carteDep) {
+                this.querySelector(".cards").appendChild(carteDep);
+                
+
+                console.log("carte : "+carteDep.dataset.id)
+                console.log("catégorie : "+categorie.dataset.id)
+                console.log("tableau : "+tabId)
+
+                fetch("/changeCategory/"+tabId+"/"+categorie.dataset.id+"/"+carteDep.dataset.id, {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+                    }
+                });
+            }
+        });
+        })
 }

@@ -307,3 +307,24 @@ def editTab(request, tableauId):
         tableau.save()
 
     return redirect('projet:tableau-view', tableauId)
+
+def changeCategory(request, tableauId, CategorieId, cardId):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    tableau = get_object_or_404(Tableau, id=tableauId, users=user)
+    card = get_object_or_404(Card, id=cardId)
+    categorie = get_object_or_404(Categorie, id=CategorieId)
+
+    if categorie.tableau_id != tableau.id:
+        return HttpResponse(status=403)
+
+    if card.categorie.tableau_id != tableau.id:
+        return HttpResponse(status=403)
+    
+    card.categorie = categorie
+    card.save()
+
+    return 0

@@ -46,7 +46,7 @@
         <div class="topPageTableau">
             {% if tableau %}
             <div class="barre_haut">
-                <h1>{{ tableau.name }}</h1>
+                <h1 id="tableauId" data-id="{{ tableau.id }}">{{ tableau.name }}</h1>
                 <div class="rightBarre">
                     <button type="button" id="toggleTheme" class="btn-membre">
                         <img src="{% static 'projet/icons/sun.svg' %}" alt="" class="icon-sun">
@@ -69,7 +69,7 @@
         </div>
         <div class="zone_tableaux">
             {% for categorie in categories %}
-            <div class="liste">
+            <div class="liste" data-id="{{ categorie.id }}">
                 <div class="header_liste">
                     <h3>{{ categorie.name }}</h3>
                     {% if is_admin %}
@@ -80,7 +80,7 @@
 
                 <div class="cards">
                     {% for card in categorie.cartes.all %}
-                    <div class="card">
+                    <div class="card" draggable="true" data-id="{{ card.id }}">
 
                         <div class="header_card">
                             <h4>{{ card.title }}</h4>
