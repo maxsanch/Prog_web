@@ -21,4 +21,5 @@ urlpatterns = [
     path("editTab/<int:tableauId>", views.editTab, name="editTab"),
     path("changeCategory/<int:tableauId>/<int:CategorieId>/<int:cardId>", views.changeCategory, name="changeCategory"),
     path("deconnexion/", views.deconnexion, name="deconnexion"),
+    path("profile/", views.editProfile, name="profile"),
 ]

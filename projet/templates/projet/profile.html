@@ -1,0 +1,41 @@
+{% extends "projet/baseLayout.html" %}
+
+{% load static %}
+
+{% block title %} Gestio - Edition du Profil {% endblock %}
+
+{% block content %}
+
+<!-- RECTANGLE A GAUCHE -->
+
+<div class="rectangle card-profile">
+
+    <div class="card-profile-image">
+    </div>
+
+    <div class="card-profile-details">
+        <h3 class="card-profile-details-title">{{ profile.first_name }} {{ profile.last_name }}</h3>
+        <p class="card-profile-details-title">{{ profile.email }}</p>
+    </div>
+
+    <div class="card-profile-stats">
+    </div>
+
+    <div class="card-profile-nav">
+        <nav>
+            <a href="">Mon profil</a>
+            <a href="">Mot de passe</a>
+            <a href="">Préférences</a>
+            <a href="">Mes tableaux</a>
+        </nav>
+    </div>
+
+</div>
+
+<!-- RECTANGLE A DROITE -->
+
+<div class="rectangle card-edit-profile">
+
+</div>
+
+{% endblock %}

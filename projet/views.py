@@ -328,3 +328,11 @@ def changeCategory(request, tableauId, CategorieId, cardId):
     card.save()
 
     return 0
+
+def editProfile(request,):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    return render(request, 'projet/profile.html', {'user':user})
