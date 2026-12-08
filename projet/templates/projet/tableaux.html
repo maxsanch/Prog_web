@@ -123,7 +123,33 @@
     {% if utilisateurs %}
     <p class="TitleUser">Utilisateurs :</p>
     {% for utilisateur in utilisateurs %}
-        <p class="user"> - {{ utilisateur.first_name }}</p>
+        {% if utilisateur.role == "ADMIN" %}
+        <div class="infoUser IsAnAdmin">
+            <img src="{% static 'projet/icons/crown.svg' %}" alt="l'utilisateur est admin">
+            <p class="user">{{ utilisateur.user.first_name }}</p>
+            {% if is_admin %}
+                <a href="{% url 'projet:removeUser' tableau.id utilisateur.user.id %}" class="removeUser">
+                    <img src="{% static 'projet/icons/fill.svg' %}" alt="poubelle supprimer membres">
+                </a>
+                <a href="{% url 'projet:upgradeUser' tableau.id utilisateur.user.id %}" class="removeUser">
+                    <img src="{% static 'projet/icons/upgrade.svg' %}" alt="promouvoir un membre membres">
+                </a>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="infoUser IsAUser">
+            <img src="{% static 'projet/icons/user.svg' %}" alt="l'utilisateur est admin">
+            <p class="user">{{ utilisateur.user.first_name }}</p>
+            {% if is_admin %}
+                <a href="{% url 'projet:removeUser' tableau.id utilisateur.user.id %}" class="removeUser">
+                    <img src="{% static 'projet/icons/fill.svg' %}" alt="poubelle supprimer membres">
+                </a>
+                <a href="{% url 'projet:upgradeUser' tableau.id utilisateur.user.id %}" class="removeUser">
+                    <img src="{% static 'projet/icons/upgrade.svg' %}" alt="promouvoir un membre membres">
+                </a>
+            {% endif %}
+        </div>
+        {% endif %}
     {% endfor %}
     {% else %}
         <p class="user">Aucun utilisateurs</p>

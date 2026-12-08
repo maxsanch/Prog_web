@@ -20,6 +20,9 @@ urlpatterns = [
     path("editCategorie/<int:tableauId>/<int:CategorieId>", views.editCategorie, name="editCategorie"),
     path("editTab/<int:tableauId>", views.editTab, name="editTab"),
     path("changeCategory/<int:tableauId>/<int:CategorieId>/<int:cardId>", views.changeCategory, name="changeCategory"),
+    path("removeUser/<int:tableauId>/<int:userId>", views.removeUser, name="removeUser"),
+    path("leftTable/<int:tableauId>", views.leftTable, name="leftTable"),
+    path("upgradeUser/<int:tableauId>/<int:userId>", views.upgradeUser, name="upgradeUser"),
     path("deconnexion/", views.deconnexion, name="deconnexion"),
     path("profile/", views.editProfile, name="profile"),
 ]

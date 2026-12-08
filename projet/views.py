@@ -48,6 +48,15 @@ def welcome(request, tableauId=None):
         categories = tableau.categories.all()
         is_admin=is_admin_tab(user, tableau)
         userList = tableau.users.all()
+        members = Membership.objects.filter(tableau=tableau).select_related('user')
+
+        userList = [
+            {
+                'user': membership.user,
+                'role': membership.role
+            }
+            for membership in members
+        ]
 
     context = {
         'user': user,
@@ -329,3 +338,43 @@ def changeCategory(request, tableauId, CategorieId, cardId):
 
     return 0
 
+def editProfile(request):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    return render(request, 'projet/profile.html', {'user':user})
+
+def removeUser(request):
+    # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
+    me = get_current_user(request)
+
+    if me is None:
+        return redirect('projet:welcome-view')
+
+    tableau = get_object_or_404(Tableau, id=tableauId, users=me)
+    
+
+    return "ok"
+
+def leftTable(request):
+    # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    
+
+    return "ok"
+
+def upgradeUser(request):
+    # passe au rang d'admin un utilisateur 
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+    
+
+    return "ok"
