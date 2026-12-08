@@ -886,3 +886,31 @@ textarea {
     align-items: center;
     border-radius: 15px;
 }
+
+.leftButton {
+    background: rgb(165, 11, 11);
+}
+
+.infoUser {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
+    padding: 5px;
+    padding-inline: 20px;
+    min-width: 300px;
+    border: solid 1px white;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    justify-content: space-between;
+}
+
+.IsAnAdmin {
+    border: solid 1px rgb(207, 179, 22);
+}
+
+.l {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

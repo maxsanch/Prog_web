@@ -377,7 +377,7 @@ def profileTables(request):
 
     return render(request, 'projet/profileTables.html', get_profile_context(user))
 
-def removeUser(request):
+def removeUser(request, tableauId, userId):
     # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
     me = get_current_user(request)
 
@@ -385,27 +385,63 @@ def removeUser(request):
         return redirect('projet:welcome-view')
 
     tableau = get_object_or_404(Tableau, id=tableauId, users=me)
-    
+    userToRemove = get_object_or_404(Utilisateur, id=userId)
 
-    return "ok"
+    if tableau is None:
+        return HttpResponse(status=403)
 
-def leftTable(request):
+    if me.email == userToRemove.email:
+        messages.error(request, "Vous ne pouvez pas vous bannir vous même.")
+        return redirect('projet:tableau-view', tableauId)
+        
+    membreToRemove = get_object_or_404(Membership, tableau=tableau, user=userToRemove)
+
+    membreToRemove.delete()
+
+    return redirect('projet:tableau-view', tableauId)
+
+def leftTable(request, tableauId):
     # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
     user = get_current_user(request)
 
     if user is None:
         return redirect('projet:welcome-view')
 
-    return "ok"
+    tableau = get_object_or_404(Tableau, id=tableauId, users=user)
+    userToRemove = get_object_or_404(Utilisateur, id=user.id)
 
-def upgradeUser(request):
-    # passe au rang d'admin un utilisateur 
-    user = get_current_user(request)
+    if tableau is None:
+        return HttpResponse(status=403)
 
-    if user is None:
+    membreToRemove = get_object_or_404(Membership, tableau=tableau, user=userToRemove)
+
+    membreToRemove.delete()
+    
+    return redirect('projet:welcome-view')
+
+def upgradeUser(request, tableauId, userId):
+    # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
+    me = get_current_user(request)
+
+    if me is None:
         return redirect('projet:welcome-view')
 
-    return "ok"
+    tableau = get_object_or_404(Tableau, id=tableauId, users=me)
+    userToRemove = get_object_or_404(Utilisateur, id=userId)
+
+    if tableau is None:
+        return HttpResponse(status=403)
+
+    if me.email == userToRemove.email:
+        messages.error(request, "Vous ne pouvez pas vous auto promouvoir...")
+        return redirect('projet:tableau-view', tableauId)
+        
+    membreToUp = get_object_or_404(Membership, tableau=tableau, user=userToRemove)
+
+    membreToUp.role = "ADMIN"
+    membreToUp.save()
+
+    return redirect('projet:tableau-view', tableauId)
 
 # refuser les requetes GET car si on ouvre directement /handleProfile/ on enregistre des valeurs vide
 @require_POST
