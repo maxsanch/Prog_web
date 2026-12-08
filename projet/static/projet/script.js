@@ -4,6 +4,7 @@
 document.querySelector('#tableCreate')?.addEventListener("click", showFormTab)
 document.querySelector('.plus')?.addEventListener("click", showFormTab)
 document.querySelector('#AddCategoriePlus')?.addEventListener("click", showFormCat)
+document.querySelector('#addUser')?.addEventListener("click", showAddUserForm)
 
 function showFormTab () {
     document.querySelector('#tableauCreator').classList.add("show")
@@ -152,4 +153,16 @@ if(cartes && categories) {
             }
         });
         })
+}
+
+function showAddUserForm() {
+    document.querySelector(".cache").classList.add("show")
+    document.querySelector("#formForUsers").classList.add("show")
+}
+
+document.querySelector(".closePopUp")?.addEventListener("click", closePopUp)
+
+
+function closePopUp () {
+    document.querySelector(".notification").classList.add("hidden")
 }

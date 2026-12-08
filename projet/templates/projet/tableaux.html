@@ -53,7 +53,7 @@
                         <img src="{% static 'projet/icons/moon.svg' %}" alt="" class="icon-moon">
                     </button>
                     {% if is_admin %}
-                    <div class="btn-membre">
+                    <div class="btn-membre" id="addUser">
                         <img src="{% static 'projet/icons/user-plus.svg' %}" alt="">
                     </div>
                     {% endif %}
@@ -151,6 +151,13 @@
 
     <button class="btn-prim">Modifier la carte</button>
 </form>
+
+<form id="formForUsers" class="formulaireTableaux hidden" method="post" action="{% url 'projet:addmembers' tableau.id %}">
+    {% csrf_token %}
+    <div class="CloseForm">x</div>
+    <input type="email" name="mail" id="editTitle" required>
+    <button class="btn-prim">Ajouter l'utilisateur</button>
+</form>
 {% endif %}
 
 <form class="formulaireTableaux hidden" id="tableauCreator" method="post" action="{% url 'projet:createNewTable' %}">
@@ -166,7 +173,10 @@
 {% if messages %}
     {% for message in messages %}
         <div class="notification {{ message.tags }}">
-            {{ message }}
+            <div class="closePopUp">x</div>
+            <div class="contentPopUp">
+                {{ message }}
+            </div>
         </div>
     {% endfor %}
 {% endif %}
