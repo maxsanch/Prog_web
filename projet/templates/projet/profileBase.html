@@ -1,0 +1,65 @@
+{% extends "projet/baseLayout.html" %}
+
+{% load static %}
+
+{% block title %} Gestio - Edition du Profil {% endblock %}
+
+{% block content %}
+
+<a href="{% url 'projet:welcome-view' %}" class="retour-menu">← Retour à mes tableaux</a>
+
+<div class="display-profile">
+
+    <!-- RECTANGLE A GAUCHE -->
+
+    <div class="rectangle card-profile">
+
+        <div class="profile-details">
+            <div class="profile-image">
+                <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
+            </div>
+            <div class="profile-name">
+                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                <p>{{ user.email }}</p>
+            </div>
+            <div class="card-profile-stats">
+                <div id="tableau-stats">
+                    <h2>{{ user.tableaux.count }}</h2>
+                    <p>Tableaux</p>
+                </div>
+                <div id="cards-stats">
+                    <h2>{{ nb_cartes }}</h2>
+                    <p>cartes</p>
+                </div>
+                <div id="date-stats">
+                    <h2>2026</h2>
+                    <p>membre depuis</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <div class="card-profile-nav">
+            <nav>
+                <a href="{% url 'projet:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Mon profil</a>
+                <a href="{% url 'projet:profilePassword' %}" class="{% if request.resolver_match.url_name == 'profilePassword' %}active{% endif %}">Mot de passe</a>
+                <a href="">Préférences</a>
+                <a href="">Mes tableaux</a>
+            </nav>
+            <div class="separator"></div>
+            <nav>
+                <a href="">Se déconnecter</a>
+                <a href="">Supprimer mon compte</a>
+            </nav>
+        </div>
+
+    </div>
+
+    <!-- RECTANGLE A DROITE -->
+
+    <div class="rectangle card-edit-profile">
+        {% block profile_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

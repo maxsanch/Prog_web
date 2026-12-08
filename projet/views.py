@@ -11,6 +11,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
 from .models import Categorie, Tableau, Utilisateur, Card, Membership
+from django.views.decorators.http import require_POST
 
 # Create your views here.
 
@@ -21,6 +22,12 @@ def get_current_user(request):
     if not user_id:
         return None
     return get_object_or_404(Utilisateur, id=user_id)
+
+def get_profile_context(user):
+    return {
+        'user': user,
+        'nb_cartes': Card.objects.filter(creator=user).count(),
+    }
 
 def is_admin_tab(user, tableau):
     return Membership.objects.filter(
@@ -344,7 +351,31 @@ def editProfile(request):
     if user is None:
         return redirect('projet:welcome-view')
 
-    return render(request, 'projet/profile.html', {'user':user})
+    return render(request, 'projet/profile.html', get_profile_context(user))
+
+def profilePassword(request):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    return render(request, 'projet/profilePassword.html', get_profile_context(user))
+
+def profilePreferences(request):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    return render(request, 'projet/profilePreferences.html', get_profile_context(user))
+
+def profileTables(request):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    return render(request, 'projet/profileTables.html', get_profile_context(user))
 
 def removeUser(request):
     # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
@@ -365,8 +396,6 @@ def leftTable(request):
     if user is None:
         return redirect('projet:welcome-view')
 
-    
-
     return "ok"
 
 def upgradeUser(request):
@@ -375,6 +404,34 @@ def upgradeUser(request):
 
     if user is None:
         return redirect('projet:welcome-view')
-    
 
     return "ok"
+
+# refuser les requetes GET car si on ouvre directement /handleProfile/ on enregistre des valeurs vide
+@require_POST
+def handleProfile(request):
+    # Permet de récuperer les nouvelles informations de l'utilisateur modifiés depuis le profil
+    user = get_current_user(request)
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    firstName = request.POST.get('prenom')
+    lastName = request.POST.get('nom')
+    email = request.POST.get('email')
+
+    #  vérifie si l'email est pas déjà utilisé
+    if Utilisateur.objects.filter(email=email).exclude(id=user.id).exists():
+        context = get_profile_context(user)
+        context['error'] = 'Cette adresse email est déjà utilisée.'
+        return render(request, 'projet/profile.html', context)
+
+    user.first_name = firstName
+    user.last_name = lastName
+    user.email = email
+
+    user.save()
+
+    return redirect('projet:profile')
+
+
+

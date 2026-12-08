@@ -25,4 +25,8 @@ urlpatterns = [
     path("upgradeUser/<int:tableauId>/<int:userId>", views.upgradeUser, name="upgradeUser"),
     path("deconnexion/", views.deconnexion, name="deconnexion"),
     path("profile/", views.editProfile, name="profile"),
+    path("profile/password/", views.profilePassword, name="profilePassword"),
+    path("profile/preferences/", views.profilePreferences, name="profilePreferences"),
+    path("profile/tables/", views.profileTables, name="profileTables"),
+    path("handleProfile/", views.handleProfile, name="handleProfile"),
 ]

@@ -1,62 +1,52 @@
-{% extends "projet/baseLayout.html" %}
+{% extends "projet/profileBase.html" %}
 
-{% load static %}
+{% block title %}Gestio - Mon profil{% endblock %}
 
-{% block title %} Gestio - Edition du Profil {% endblock %}
+{% block profile_content %}
 
-{% block content %}
-
-<a href="{% url 'projet:welcome-view' %}" class=" retour-menu">← Retour à mes tableaux</a>
-
-<div class="display-profile">
-
-    <!-- RECTANGLE A GAUCHE -->
-
-    <div class="rectangle card-profile">
-
-        <div class="profile-details">
-            <div class="profile-image">
-                <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
-            </div>
-            <div class="profile-name">
-                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
-                <p>{{ user.email }}</p>
-            </div>
-            <div class="card-profile-stats">
-                <div id="tableau-stats">
-                    <h2></h2>
-                    <p>Tableaux</p>
-                </div>
-                <div id="cards-stats">
-                    <h2></h2>
-                    <p>cartes</p>
-                </div>
-                <div id="date-stats">
-                    <h2></h2>
-                    <p>membre depuis</p>
-                </div>
-            </div>
-        </div>
-
-
-
-        <div class="separator"></div>
-
-        <div class="card-profile-nav">
-            <nav>
-                <a href="">Mon profil</a>
-                <a href="">Mot de passe</a>
-                <a href="">Préférences</a>
-                <a href="">Mes tableaux</a>
-            </nav>
-        </div>
-
-    </div>
-
-    <!-- RECTANGLE A DROITE -->
-
-    <div class="rectangle card-edit-profile">
-
-    </div>
+<div class="profile-header">
+    <h2>Mon profil</h2>
+    <p>Modifie tes informations personnelles</p>
 </div>
+
+<div class="separator"></div>
+
+<div class="edit-profile-image">
+    <div class="profile-image reduce-profile-image">
+        <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
+    </div>
+    <button class="btn-sec" type="button">Changer la photo</button>
+    <p>JPG ou PNG, 2 Mo max.</p>
+</div>
+
+<form method="post" action="{% url 'projet:handleProfile' %}">
+    {% csrf_token %}
+    <div class="infos">
+        <div class="champs">
+            <label for="Prenom">Prénom</label> <input type="text" id="Prenom" name="prenom" value="{{ user.first_name }}" required>
+        </div>
+
+        <div class="champs">
+            <label for="nom">Nom</label> <input type="text" id="nom" name="nom" value="{{ user.last_name }}" required>
+        </div>
+    </div>
+
+    <div class="champs">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ user.email }}" required>
+    </div>
+
+
+    <p class="astuce">ℹ️ Pour changer ton mot de passe, va dans l'onglet « Mot de passe ».</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="actions">
+        <a class="btn-sec" href="{% url 'projet:profile' %}">Annuler</a>
+        <button type="submit" class="btn-prim">Enregistrer</button>
+    </div>
+
+</form>
 {% endblock %}
