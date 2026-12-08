@@ -6,36 +6,57 @@
 
 {% block content %}
 
-<!-- RECTANGLE A GAUCHE -->
+<a href="{% url 'projet:welcome-view' %}" class=" retour-menu">← Retour à mes tableaux</a>
 
-<div class="rectangle card-profile">
+<div class="display-profile">
 
-    <div class="card-profile-image">
+    <!-- RECTANGLE A GAUCHE -->
+
+    <div class="rectangle card-profile">
+
+        <div class="profile-details">
+            <div class="profile-image">
+                <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
+            </div>
+            <div class="profile-name">
+                <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                <p>{{ user.email }}</p>
+            </div>
+            <div class="card-profile-stats">
+                <div id="tableau-stats">
+                    <h2></h2>
+                    <p>Tableaux</p>
+                </div>
+                <div id="cards-stats">
+                    <h2></h2>
+                    <p>cartes</p>
+                </div>
+                <div id="date-stats">
+                    <h2></h2>
+                    <p>membre depuis</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="separator"></div>
+
+        <div class="card-profile-nav">
+            <nav>
+                <a href="">Mon profil</a>
+                <a href="">Mot de passe</a>
+                <a href="">Préférences</a>
+                <a href="">Mes tableaux</a>
+            </nav>
+        </div>
+
     </div>
 
-    <div class="card-profile-details">
-        <h3 class="card-profile-details-title">{{ profile.first_name }} {{ profile.last_name }}</h3>
-        <p class="card-profile-details-title">{{ profile.email }}</p>
-    </div>
+    <!-- RECTANGLE A DROITE -->
 
-    <div class="card-profile-stats">
-    </div>
+    <div class="rectangle card-edit-profile">
 
-    <div class="card-profile-nav">
-        <nav>
-            <a href="">Mon profil</a>
-            <a href="">Mot de passe</a>
-            <a href="">Préférences</a>
-            <a href="">Mes tableaux</a>
-        </nav>
     </div>
-
 </div>
-
-<!-- RECTANGLE A DROITE -->
-
-<div class="rectangle card-edit-profile">
-
-</div>
-
 {% endblock %}

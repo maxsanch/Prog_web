@@ -594,6 +594,7 @@ textarea {
     right: 10px;
     gap: 20px;
     bottom: 10px;
+    color: white;
 }
 
 .TableauDeletionCol {
@@ -652,10 +653,106 @@ textarea {
     }
 }
 
+.notification {
+    position: fixed;
+    left: 50%;
+    top: 10px;
+    padding: 10px;
+    transform: translateX(-50%);
+    padding-inline: 20px;
+    border-radius: 4px;
+    background: rgb(252, 120, 120);
+}
+
+.closePopUp {
+    color: white;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.contentPopUp {
+    padding-inline: 10px;
+    color: white;
+}
+
+.warning {
+    background: rgb(243, 166, 66);
+}
+
+.success {
+    background: rgb(66, 159, 30);
+}
+
 .card-profile{
+    width: 340px;
+    height: 617px;
+}
+
+.display-profile{
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    width: 1240px;
+}
+
+.card-edit-profile{
+    display: flex;
+    flex: 1;
+    width: auto;
+    height: 617px;
+}
+
+.retour-menu{
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    color: var(--text-muted);
+}
+
+.retour-menu:hover{
+    text-decoration: underline;
+}
+
+.profile-details{
     display: flex;
     flex-direction: column;
+    gap: 20px;
     align-items: center;
-    width: 340px;
+}
 
+.profile-image{
+    margin-top: 36px;
+    display: flex;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--button-gradient);
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: black;
+}
+
+.profile-name{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-name p{
+    color: var(--text-muted);
+}
+
+.card-profile-stats{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.card-profile-stats p{
+    font-size: 11px;
+    color: var(--text-muted);
 }
