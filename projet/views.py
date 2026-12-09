@@ -469,5 +469,51 @@ def handleProfile(request):
 
     return redirect('projet:profile')
 
+@require_POST
+def handlePassword(request):
+    #permet de recup les nouvelles informations sur le mot de passe
 
+    user = get_current_user(request)
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    old_password = request.POST.get('old_password', '')
+    password = request.POST.get('password', '')
+    confirm = request.POST.get('confirm_password', '')
+
+    context = get_profile_context(user)
+
+    #verifie si l'utilisateur connait son mot de passe avant de le remodifier
+
+    if not check_password(old_password, user.password):
+        context['error'] = 'Mot de passe actuel incorrect.'
+        return render(request, 'projet/profilePassword.html', context)
+
+    #verifier si le nouveau mot de passe est bien retapé une deuxieme fois sinon on accepte pas
+    if password != confirm:
+        context['error'] = 'Les deux mots de passe ne correspondent pas.'
+        return render(request, 'projet/profilePassword.html', context)
+
+    #verifie que l'ancien mdp n'est pas utilisé pour le nouveau
+    if check_password(password, user.password):
+        context['error'] = 'Le nouveau mot de passe doit être différent de l\'actuel.'
+        return render(request, 'projet/profilePassword.html', context)
+
+    #  vérifie la compléxité du mdp
+    try:
+        validate_password(password)
+    except ValidationError as e:
+        context['error'] = " ".join(e.messages)
+        return render(request, 'projet/profilePassword.html', context)
+
+    user.password = make_password(password)
+
+    user.save()
+
+    if user.password:
+        messages.success(request, "Le mot de passe a été changé !")
+    else:
+        messages.warning(request, "Erreur, veuillez réessayer..")
+
+    return redirect('projet:profilePassword')
 

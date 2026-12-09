@@ -61,7 +61,7 @@ function toggleTheme() {
     }
 }
 
-bouton.addEventListener("click", toggleTheme);
+bouton?.addEventListener("click", toggleTheme);
 
 
 // fonction pour checker la validité des mots de passes (oui il faut que l'application soit sécurisé quand

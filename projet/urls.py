@@ -29,4 +29,5 @@ urlpatterns = [
     path("profile/preferences/", views.profilePreferences, name="profilePreferences"),
     path("profile/tables/", views.profileTables, name="profileTables"),
     path("handleProfile/", views.handleProfile, name="handleProfile"),
+    path("handlePassword/", views.handlePassword, name="handlePassword"),
 ]
