@@ -1,6 +1,7 @@
 {% extends "projet/baseLayout.html" %}
 
 {% load static %}
+{% load i18n %}
 
 {% block title %} Gestio - Inscription {% endblock %}
 
@@ -15,7 +16,7 @@
             <div class="colonne-form">
                 <form action="{% url 'projet:handleInscription' %}" method="post">
                     {% csrf_token %}
-                    <h2>Inscrivez vous</h2>
+                    <h2>{% trans "Inscrivez vous"%}</h2>
                     {% if error %}
                     <p class="error">{{ error }}</p>
                     {% endif %}

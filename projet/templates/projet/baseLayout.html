@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
-<html lang="fr">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +13,21 @@
     {% endblock %}
 </head>
 <body>
+    <form action="{% url 'set_language' %}" method="post">
+    {% csrf_token %}
+
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+    <select name="language" onchange="this.form.submit()">
+        <option value="fr" {% if request.LANGUAGE_CODE == 'fr' %}selected{% endif %}>
+            Français
+        </option>
+
+        <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>
+            English
+        </option>
+    </select>
+    </form>
     {% block content %} {% endblock %}
 
     {% block js %}
