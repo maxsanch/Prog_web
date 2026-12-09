@@ -8,6 +8,9 @@
 
 <div class="page-cards">
     <div class="menu_gauche">
+        <div class="closeButton">
+            <img class="smallIcon" src="{% static 'projet/icons/open-menu.svg' %}" alt="Fermeture du menu">
+        </div>
         <header>
             <h1>GESTIO</h1>
             <p>Votre interface collaborative</p>
@@ -63,9 +66,9 @@
                     <div id="AddCategoriePlus" class="btn-membre">
                         <img src="{% static 'projet/icons/plus.svg' %}" alt="">
                     </div>
-                    <div id="AddCategoriePlus" class="btn-membre leftButton">
+                    <a href="{% url 'projet:leftTable' tableau.id %}" id="AddCategoriePlus" class="btn-membre leftButton">
                         <img src="{% static 'projet/icons/leave.svg' %}" alt="">
-                    </div>
+                    </a>
                 </div>
             </div>
             <p>{{ tableau.content }}</p>
@@ -80,7 +83,6 @@
                     {% endif %}
                 </div>
                 <p>{{ categorie.description }}</p>
-
                 <div class="cards">
                     {% for card in categorie.cartes.all %}
                     <div class="card" draggable="true" data-id="{{ card.id }}">

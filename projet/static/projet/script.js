@@ -166,3 +166,9 @@ document.querySelector(".closePopUp")?.addEventListener("click", closePopUp)
 function closePopUp () {
     document.querySelector(".notification").classList.add("hidden")
 }
+
+document.querySelector('.smallIcon')?.addEventListener("click", fermerMenu)
+
+function fermerMenu() {
+    document.querySelector(".page-cards").classList.toggle("menu-closed")
+}

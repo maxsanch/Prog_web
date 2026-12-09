@@ -148,7 +148,8 @@ body{
 form {
     display: flex;
     flex-direction: column;
-    width: 600px;
+    max-width: 600px;
+    width: 100%;
     gap: 20px;
 }
 
@@ -288,6 +289,15 @@ input::placeholder{
     align-items: stretch;
     min-height: 100vh;
     min-width: 100%;
+    transition: grid-template-columns 0.3s ease;
+}
+
+.page-cards.menu-closed {
+    grid-template-columns: 0px 1fr;
+}
+
+.page-cards.menu-closed .menu_gauche {
+    transform: translateX(-100%);
 }
 
 .separator {
@@ -297,7 +307,9 @@ input::placeholder{
 }
 
 .page-cards .menu_gauche{
+    width: 270px;
     background-color: var(--surface);
+    transition: transform 0.3s ease;
 }
 
 .menu_gauche header{
@@ -307,6 +319,7 @@ input::placeholder{
 }
 
 .menu_gauche{
+    position: relative;
     display: flex;
     flex-direction: column;
     padding: 10px 15px;
@@ -515,6 +528,11 @@ input::placeholder{
     align-items: center;
     cursor: pointer;
     border: none;
+    transition: 0.2s ease-in-out;
+}
+
+.btn-membre:hover {
+    transform: translateY(-5px);
 }
 
 .theme-corner {
@@ -915,7 +933,7 @@ textarea {
     gap: 10px;
 }
 
-.inline-password-rules{
+.inline-password-rules {
     list-style-type: circle;
     display: flex;
     justify-content: flex-start;
@@ -924,4 +942,18 @@ textarea {
     gap: 30px;
     padding: 0 10px;
     margin: 0;
+}
+
+.smallIcon {
+    width: 25px;
+    position: absolute;
+    right: 5px;
+    top: 35px;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.menu-closed .smallIcon {
+    right: -20px;
+    transform: rotate(180deg);
 }
