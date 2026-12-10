@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 09:48+0100\n"
+"POT-Creation-Date: 2026-12-10 10:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,15 +40,27 @@ msgstr "1 number"
 
 #: .\projet\templates\projet\inscription.html:28
 msgid "1 Caractère spécial"
-msgstr "je suis spétiale"
+msgstr "I am spetial"
+
+#: .\projet\templates\projet\inscription.html:31
+msgid "Prénom"
+msgstr "Name"
+
+#: .\projet\templates\projet\inscription.html:32
+msgid "Nom"
+msgstr "Surname"
+
+#: .\projet\templates\projet\inscription.html:37
+msgid "le mot de passe"
+msgstr "Pasword"
 
 #: .\projet\templates\projet\inscription.html:39
 msgid "Créer mon compte"
-msgstr "make your acount"
+msgstr "Make your acount"
 
 #: .\projet\templates\projet\inscription.html:48
 msgid "Créez un compte pour"
-msgstr "make an acount for"
+msgstr "Make an acount for"
 
 #: .\projet\templates\projet\inscription.html:48
 msgid "créer vos cartes !"
@@ -61,3 +73,6 @@ msgstr "Have you already an acount"
 #: .\projet\templates\projet\inscription.html:50
 msgid "Connectez-vous"
 msgstr "Log in"
+
+#~ msgid "Email"
+#~ msgstr "Email"
