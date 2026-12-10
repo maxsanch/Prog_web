@@ -21,11 +21,11 @@
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
 
         <select name="language" class="changementLangue" onchange="this.form.submit()">
-            <option value="fr" {% if request.LANGUAGE_CODE=='fr' %}selected{% endif %}>
+            <option value="fr" {% if request.LANGUAGE_CODE == 'fr' %}selected{% endif %}>
                 Français
             </option>
 
-            <option value="en" {% if request.LANGUAGE_CODE=='en' %}selected{% endif %}>
+            <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>
                 English
             </option>
         </select>
