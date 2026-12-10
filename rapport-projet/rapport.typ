@@ -57,11 +57,19 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 = Liste des fonctionnalités
 
-== toggleTheme()
+== Fonctionnalités JavaScript
+
+=== Thème clair / sombre
+
+- *Développé par :* Johan
+
+- *Comment :* le bouton ajoute ou retire la classe `light` sur la balise `<html>` et le choix est mémorisé dans le `localStorage`.
+  La page Préférences permet aussi de choisir le thème avec deux boutons : `data-theme`
+  qui indique le thème de chaque bouton, et `updateTheme` qui active celui qui
+  correspond au thème actuel.
 
 ```javascript
-// fonction du changement de theme
-
+// Bouton de changement de thème (soleil / lune)
 const bouton = document.getElementById("toggleTheme");
 const html = document.documentElement;
 
@@ -75,12 +83,55 @@ function toggleTheme() {
     } else {
         localStorage.setItem("theme", "dark");
     }
+    updateTheme();
 }
+
+bouton?.addEventListener("click", toggleTheme);
+
+// Choix du thème dans la page Préférences
+const boutonTheme = document.querySelectorAll(".theme-choice-inline");
+
+function updateTheme() {
+    const currentTheme = html.classList.contains("light") ? "light" : "dark";
+
+    boutonTheme.forEach(bouton => {
+        bouton.classList.toggle("active", bouton.dataset.theme === currentTheme);
+    });
+}
+
+boutonTheme.forEach(bouton => {
+    bouton.addEventListener("click", () => {
+        if (bouton.dataset.theme === "light") {
+            html.classList.add("light");
+        } else {
+            html.classList.remove("light");
+        }
+        localStorage.setItem("theme", bouton.dataset.theme);
+        updateTheme();
+    });
+});
+
+updateTheme();
 ```
 
-Fonction developpée par Johan.
+- *Limites :* le choix du thème est stocké dans le navigateur, pas dans le compte.
+  Si l'utilisateur se connecte sur un autre appareil, le thème ne sera pas conservé.
 
-Récuperer l'id de la classe toggleTheme et la balise html et au clic ajouter ou enlever la classe toggleTheme a la balise html
+- *Problèmes :* au moment de coder ces fonctions, une erreur dans une autre partie du script
+  bloquait tout le code qui suivait : `getElementById` renvoyait `null` sur les pages où
+  l'élément n'existe pas, et appeler `addEventListener` sur `null` provoquait une erreur.
+  Pour corriger, j'ai ajouté l'opérateur `?.`, qui n'appelle la méthode que si l'élément existe.
+
+#figure(
+  image("../rapport-projet/img/theme-clair.png", width: 80%),
+  caption: [Page profil en thème clair],
+)
+
+#figure(
+  image("../rapport-projet/img/theme-sombre.png", width: 80%),
+  caption: [Page profil en thème sombre],
+)
+
 
 
 
