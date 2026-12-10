@@ -2,12 +2,15 @@
     .colonne-accueil h2 {
         font-size: 35px;
     }
+
     .colonne-info h2 {
         margin-bottom: 0;
     }
+
     .ligne-choix p:first-child {
         font-size: 16px;
     }
+
     .innerDatas {
         grid-template-columns: 1fr 1px 1fr;
     }
@@ -27,17 +30,22 @@
     .innerDatas {
         grid-template-columns: 1fr;
     }
+
     .colonne-info {
         align-items: start;
     }
+
     .rectangle {
         height: auto;
         padding-top: 30px;
         padding-bottom: 30px;
     }
-    .colonne-info h2, h3 {
+
+    .colonne-info h2,
+    h3 {
         text-align: start;
     }
+
     .croix {
         position: absolute;
         top: -50px;
@@ -48,6 +56,7 @@
     .colonne-accueil h2 {
         font-size: 28px;
     }
+
     .ligne-choix {
         align-items: start;
     }
@@ -59,26 +68,72 @@
         transform: translateX(-50%);
     }
 
-    .menu_gauche {
-        transform: translateX(-100%);
+    .page-cards {
+        display: block;
         width: 100%;
+        min-width: 0;
     }
 
-    .menu-closed .menu_gauche {
+    .colonne {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    .menu_gauche {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(85vw, 320px) !important;
+        height: 100vh;
+        z-index: 999;
+        overflow-y: auto;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .page-cards:not(.menu-closed) .menu_gauche {
         transform: translateX(0);
     }
 
-    .page-cards {
-        grid-template-columns: 0 1fr;
+    .closeButton {
+        left: 10px;
+        top: 70px;
+        z-index: 1001;
     }
 
-    .page-cards.menu-closed {
-        grid-template-columns: 1fr 0;
+    .TableauDeletion {
+        bottom: 10%;
+    }
+
+    .changementLangue {
+        top: 5px;
+        right: 5px;
+        bottom: auto;
+        left: auto;
+    }
+
+    .page-cards:not(.menu-closed) .closeButton {
+        left: calc(min(85vw, 320px) - 40px);
     }
 
     .smallIcon {
-        right: -20px;
         transform: rotate(180deg);
+    }
+
+    .page-cards:not(.menu-closed) .smallIcon {
+        transform: rotate(0);
+    }
+
+    .menu-closed .smallIcon {
+        right: 20px;
+        transform: rotate(0);
         bottom: 40px;
+    }
+
+    .formulaireTableaux {
+        width: 90%;
     }
 }

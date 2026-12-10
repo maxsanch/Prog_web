@@ -183,6 +183,7 @@ input::placeholder{
     padding: 7px;
     font-family: Montserrat;
     text-align: center;
+    cursor: pointer;
     color: var(--text-on-button);
     background: var(--button-gradient);
     font-weight: 500;
@@ -283,7 +284,8 @@ input::placeholder{
         linear-gradient(to right, var(--gradient-end) 0%, var(--accent) 50%, var(--accent) 100%) border-box;
 }
 
-.page-cards{
+.page-cards {
+    position: relative;
     display: grid;
     grid-template-columns: 270px 1fr;
     align-items: stretch;
@@ -318,13 +320,16 @@ input::placeholder{
     align-self: flex-start;
 }
 
-.menu_gauche{
+.menu_gauche {
     position: relative;
     display: flex;
     flex-direction: column;
+    width: 270px;
     padding: 10px 15px;
     gap: 20px;
     border-right: 1px solid var(--border);
+    background-color: var(--surface);
+    transition: transform 0.3s ease;
 }
 
 .btn-actions-menu{
@@ -590,6 +595,7 @@ input::placeholder{
 .formTitle {
     font-size: 25px;
     font-weight: bold;
+    color: white;
 }
 
 .formulaireTableaux input::placeholder {
@@ -948,17 +954,25 @@ textarea {
     margin: 0;
 }
 
-.smallIcon {
-    width: 25px;
-    position: absolute;
-    right: 5px;
+.closeButton {
+    position: fixed;
+    left: 245px;
     top: 35px;
-    cursor: pointer;
-    transition: 0.2s ease-in-out;
+    z-index: 1000;
+    transition: left 0.3s ease;
 }
 
-.menu-closed .smallIcon {
-    right: -20px;
+.smallIcon {
+    width: 25px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.page-cards.menu-closed .closeButton {
+    left: 10px;
+}
+
+.page-cards.menu-closed .smallIcon {
     transform: rotate(180deg);
 }
 

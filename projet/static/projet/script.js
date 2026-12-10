@@ -1,6 +1,6 @@
-// script peermettant l'ouverture ou la fermeture des formulaires
+// script permettant l'ouverture ou la fermeture des formulaires
 
-// la verification permet d'éviter de tout bloquer si la div n'est pas la (cela ne devrait pas arriver, mais soyons prudents)
+// la verification permet d'éviter de tout bloquer si la div n'est pas la
 document.querySelector('#tableCreate')?.addEventListener("click", showFormTab)
 document.querySelector('.plus')?.addEventListener("click", showFormTab)
 document.querySelector('#AddCategoriePlus')?.addEventListener("click", showFormCat)
@@ -103,6 +103,7 @@ function editCards() {
     editForm.action = this.dataset.url
     editContent.value = this.dataset.content
     
+    editForm.querySelector(".formTitle").innerHTML = "Modifier "+this.dataset.title
     editForm.querySelector("button").innerHTML = "Modifier "+this.dataset.title
 
     editForm.classList.add("show")
@@ -175,6 +176,7 @@ function fermerMenu() {
     document.querySelector(".page-cards").classList.toggle("menu-closed")
 }
 
+<<<<<<< HEAD
 // fonction pour changer le theme dans les préférences
 
 const boutonTheme = document.querySelectorAll(".theme-choice-inline")
@@ -201,3 +203,11 @@ boutonTheme.forEach(bouton => {
 });
 
 updateTheme();
+// Faire en sorte que sur mobile le menu soit fermé par défaut (plus ergo)
+
+document.addEventListener("DOMContentLoaded", () => {
+    const pageCards = document.querySelector(".page-cards");
+    if (window.matchMedia("(max-width: 700px)").matches) {
+        pageCards.classList.add("menu-closed");
+    }
+});
