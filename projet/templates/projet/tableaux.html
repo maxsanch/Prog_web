@@ -39,6 +39,19 @@
         </div>
 
         <div class="btn-actions-menu">
+            <a href="{% url 'projet:profile' %}" id="profile" class="btn-profile btn-menu-gauche">
+                <div class="profile-image short">
+                    {% if user.photo %}
+                    <img src="{{ user.photo.url }}" alt="Photo de profil">
+                    {% else %}
+                    <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
+                    {% endif %}
+                </div>
+                <div class="profile-name short">
+                    <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+                    <p>Mon profil</p>
+                </div>
+            </a>
             <div id="tableCreate" class="btn-prim btn-menu-gauche">Créer un tableau</div>
             <a class="btn-prim btn-menu-gauche" href="{% url 'projet:deconnexion' %}">Se déconnecter</a>
         </div>

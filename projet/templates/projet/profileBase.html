@@ -48,14 +48,14 @@
             <nav>
                 <a href="{% url 'projet:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Mon profil</a>
                 <a href="{% url 'projet:profilePassword' %}" class="{% if request.resolver_match.url_name == 'profilePassword' %}active{% endif %}">Mot de passe</a>
-                <a href="{% url 'projet:profilePreferences' %}">Préférences</a>
+                <a href="{% url 'projet:profilePreferences' %}" class="{% if request.resolver_match.url_name == 'profilePreferences' %}active{% endif %}">Préférences</a>
             </nav>
 
             <div class="separator"></div>
 
             <nav>
                 <a href="{% url 'projet:deconnexion' %}">Se déconnecter</a>
-                <a href="" id="suppression">Supprimer mon compte</a>
+                <button type="button" id="suppression">Supprimer mon compte</button>
             </nav>
         </div>
 
@@ -67,4 +67,19 @@
         {% block profile_content %}{% endblock %}
     </div>
 </div>
+
+<div class="cache"></div>
+
+<form id="deleteAccountForm" class="formulaireTableaux hidden" method="post" action="{% url 'projet:handleDeleteAccount' %}">
+    {% csrf_token %}
+    <h3>Supprimer mon compte</h3>
+    <p>Cette action est définitive. Tes tableaux personnels, tes cartes et ta photo seront supprimés.</p>
+    <input type="password" name="password" placeholder="Confirme avec ton mot de passe" required>
+
+    <div class="actions">
+        <button type="button" class="btn-sec CloseForm">Annuler</button>
+        <button type="submit" class="btn-danger">Supprimer définitivement</button>
+    </div>
+
+</form>
 {% endblock %}

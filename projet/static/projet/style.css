@@ -808,13 +808,27 @@ textarea {
     margin: 10px;
 }
 
-.card-profile-nav nav a{
+.card-profile-nav nav a,
+.card-profile-nav nav button{
     display: flex;
     align-items: center;
     height: 42px;
     padding: 0 16px;
     border-radius: 15px;
     transition: background 0.2s ease-in-out;
+}
+
+.card-profile-nav nav button {
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    width: 100%;
+}
+
+.card-profile-nav a:hover,
+.card-profile-nav button:hover {
+    background: var(--hover-bg);
 }
 
 .card-profile-nav a:hover{
@@ -1048,4 +1062,60 @@ textarea {
 
 .line-theme-button button{
     cursor: pointer;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: var(--error);
+}
+
+.btn-profile{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid var(--hover-bg);
+    cursor: pointer;
+}
+
+.btn-profile:hover{
+    background: var(--hover-bg);
+}
+
+.btn-profile .profile-image{
+    width: 40px;
+    height: 40px;
+    margin-top: 0;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.btn-profile .profile-name{
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+}
+
+.btn-profile .profile-name h2 {
+    font-size: 14px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-profile .profile-name p,
+.btn-profile .profile-name a {
+    font-size: 12px;
+    color: #6B4FE0;
 }

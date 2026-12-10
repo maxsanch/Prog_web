@@ -32,4 +32,5 @@ urlpatterns = [
     path("handleProfile/", views.handleProfile, name="handleProfile"),
     path("handlePassword/", views.handlePassword, name="handlePassword"),
     path("handlePhoto/", views.handlePhoto, name="handlePhoto"),
+    path("handleDeleteAccount/", views.handleDeleteAccount, name="handleDeleteAccount"),
 ]

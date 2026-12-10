@@ -223,3 +223,13 @@ function uploadPhoto(){
 if (photo) {
     photo.addEventListener("change", uploadPhoto);
 }
+
+// Suppression du compte
+
+document.querySelector("#suppression")?.addEventListener("click", showDeleteAccount)
+
+function showDeleteAccount() {
+
+    document.querySelector("#deleteAccountForm").classList.add("show")
+    document.querySelector(".cache").classList.add("show")
+}

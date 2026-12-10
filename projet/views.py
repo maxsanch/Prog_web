@@ -519,6 +519,8 @@ def handlePassword(request):
 
     return redirect('projet:profilePassword')
 
+
+#Pour l'ajout d'une photo de profil
 @require_POST
 def handlePhoto(request):
 
@@ -556,5 +558,28 @@ def handlePhoto(request):
     user.photo = photo
     user.save()
 
-    messages.success(request, 'La photo de profil est mise à jour !')
     return redirect('projet:profile')
+
+# Pour la suppression du compte
+
+@require_POST
+def handleDeleteAccount(request):
+    user = get_current_user(request)
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    if not check_password(request.POST.get('password', ''), user.password):
+        messages.error(request, "Mot de passe incorrect, le compte n'a pas été supprimé.")
+        return redirect('projet:profile')
+
+    for tableau in user.tableaux.all():
+        if tableau.users.count() == 1:
+            tableau.delete()
+
+    if user.photo:
+        user.photo.delete(save=False)
+
+    user.delete()
+    request.session.flush()
+
+    return redirect('projet:welcome-view')
