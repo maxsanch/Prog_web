@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:55+0100\n"
+"POT-Creation-Date: 2026-12-10 11:12+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,14 +36,34 @@ msgid "Heureux de vous revoir !"
 msgstr "Hapy to see you !"
 
 #: .\projet\templates\projet\connexion.html:31
+#: .\projet\templates\projet\index.html:24
 #: .\projet\templates\projet\inscription.html:49
 msgid "Vous avez déjà un compte ?"
 msgstr "Have you already an acount ?"
 
 #: .\projet\templates\projet\connexion.html:32
-
+#: .\projet\templates\projet\index.html:29
 msgid "Inscrivez-vous"
 msgstr "Sign up"
+
+#: .\projet\templates\projet\index.html:17
+msgid "Organisez vos idées, carte par carte."
+msgstr "Organize your ideas, card by card."
+
+#: .\projet\templates\projet\index.html:18
+msgid ""
+"Créez vos tableaux, ajoutez vos cartes et suivez l'avancement de vos projets "
+"en équipe au même endroit."
+msgstr "Create your boards, add your cards, and track your team's project progress all in one place."
+
+#: .\projet\templates\projet\index.html:25
+#: .\projet\templates\projet\inscription.html:50
+msgid "Connectez-vous"
+msgstr "Log in"
+
+#: .\projet\templates\projet\index.html:28
+msgid "Pas encore de compte ?"
+msgstr "Don't have an acount?"
 
 #: .\projet\templates\projet\inscription.html:19
 msgid "Inscrivez vous"
@@ -88,10 +108,6 @@ msgstr "Make an acount for"
 #: .\projet\templates\projet\inscription.html:48
 msgid "créer vos cartes !"
 msgstr "create your card"
-
-#: .\projet\templates\projet\inscription.html:50
-msgid "Connectez-vous"
-msgstr "Log in"
 
 #~ msgid "Email"
 #~ msgstr "Email"

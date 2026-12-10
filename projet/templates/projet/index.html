@@ -1,5 +1,5 @@
 {% extends "projet/baseLayout.html" %}
-
+{% load i18n %}
 {% load static %}
 
 {% block title %} Gestio - Accueil {% endblock %}
@@ -14,19 +14,19 @@
     <div class="innerDatas">
         <div class="colonne-accueil">
             <h1>Gestio</h1>
-            <h2>Organisez vos idées, carte par carte.</h2>
-            <p>Créez vos tableaux, ajoutez vos cartes et suivez l'avancement de vos projets en équipe au même endroit.</p>
+            <h2> {% trans "Organisez vos idées, carte par carte." %} </h2>
+            <p> {% trans "Créez vos tableaux, ajoutez vos cartes et suivez l'avancement de vos projets en équipe au même endroit." %} </p>
         </div>
         <div class="void">
         </div>
         <div class="colonne-info">
             <div class="ligne-choix">
-                <p>Vous avez déjà un compte ?</p>
-                <a href="{% url 'projet:connexion-view' %}">Connectez-vous</a>
+                <p> {% trans "Vous avez déjà un compte ?" %} </p>
+                <a href="{% url 'projet:connexion-view' %}"> {% trans "Connectez-vous" %} </a>
             </div>
             <div class="ligne-choix">
-                <p>Pas encore de compte ?</p>
-                <a href="{% url 'projet:inscription-view' %}" id="inscription">Inscrivez-vous</a>
+                <p> {% trans "Pas encore de compte ?" %}</p>
+                <a href="{% url 'projet:inscription-view' %}" id="inscription"> {% trans "Inscrivez-vous" %} </a>
             </div>
         </div>
     </div>
