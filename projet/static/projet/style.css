@@ -957,3 +957,16 @@ textarea {
     right: -20px;
     transform: rotate(180deg);
 }
+
+.changementLangue {
+    position: fixed;
+    border: none;
+    color: rgb(31, 31, 31);
+    z-index: 10000;
+    background: var(--button-gradient);
+    padding: 5px;
+    padding-inline: 20px;
+    border-radius: 4px;
+    bottom: 50px;
+    left: 20%;
+}
