@@ -6,49 +6,51 @@
 {% block title %} Gestio - Inscription {% endblock %}
 
 {% block content %}
-    <div class="rectangle">
-        <div class="innerDatas">
-            <a href="{% url 'projet:welcome-view' %}" class="croix">&times;</a>
-            <button type="button" id="toggleTheme" class="btn-membre theme-corner">
-                <img src="{% static 'projet/icons/sun.svg' %}" alt="" class="icon-sun">
-                <img src="{% static 'projet/icons/moon.svg' %}" alt="" class="icon-moon">
-            </button>
-            <div class="colonne-form">
-                <form action="{% url 'projet:handleInscription' %}" method="post">
-                    {% csrf_token %}
-                    <h2>{% trans "Inscrivez vous"%}</h2>
-                    {% if error %}
-                    <p class="error">{{ error }}</p>
-                    {% endif %}
-                    <ul class="password-rules">
-                        <li id="rule-length">{% trans "Au moins 12 caractères"%}</li>
-                        <li id="rule-majuscule">{% trans "1 Majuscule" %}</li>
-                        <li id="rule-minuscule">{% trans "1 Minuscule" %}</li>
-                        <li id="rule-chiffre">{% trans "1 Chiffre" %}</li>
-                        <li id="rule-caractere-special">{% trans "1 Caractère spécial" %}</li>
-                    </ul>
-                    <div class="infos">
-                        <input type="text" id="Prenom" name="prenom" placeholder="{% trans "Prénom"%}" required>
-                        <input type="text" id="nom" name="nom" placeholder="{% trans "Nom"%}" required>
-                    </div>
+<div class="rectangle">
+    <div class="innerDatas">
+        <a href="{% url 'projet:welcome-view' %}" class="croix">&times;</a>
+        <button type="button" id="toggleTheme" class="btn-membre theme-corner">
+            <img src="{% static 'projet/icons/sun.svg' %}" alt="" class="icon-sun">
+            <img src="{% static 'projet/icons/moon.svg' %}" alt="" class="icon-moon">
+        </button>
+        <div class="colonne-form">
+            <form action="{% url 'projet:handleInscription' %}" method="post">
+                {% csrf_token %}
+                <h2>{% trans "Inscrivez vous"%}</h2>
+                {% if error %}
+                <p class="error">{{ error }}</p>
+                {% endif %}
+                <ul class="password-rules">
+                    <li id="rule-length">{% trans "Au moins 12 caractères"%}</li>
+                    <li id="rule-majuscule">{% trans "1 Majuscule" %}</li>
+                    <li id="rule-minuscule">{% trans "1 Minuscule" %}</li>
+                    <li id="rule-chiffre">{% trans "1 Chiffre" %}</li>
+                    <li id="rule-caractere-special">{% trans "1 Caractère spécial" %}</li>
+                </ul>
+                <div class="infos">
+                    <input type="text" id="Prenom" name="prenom" placeholder="{% trans " Prénom"%}" required>
+                    <input type="text" id="nom" name="nom" placeholder="{% trans " Nom"%}" required>
+                </div>
 
-                    <input type="email" id="email" name="mail" placeholder= "Email" required>
+                <input type="email" id="email" name="mail" placeholder="Email" required>
 
-                    <input type="password" id="password" name="password" placeholder="{% trans "le mot de passe"%}" required>
+                <input type="password" id="password" name="password" placeholder="{% trans " le mot de passe"%}"
+                    required>
 
-                    <button class="btn-prim"> {% trans "Créer mon compte" %} </button>
+                <button class="btn-prim"> {% trans "Créer mon compte" %} </button>
 
-                </form>
-            </div>
-            <div class="void">
+            </form>
+        </div>
+        <div class="void">
 
-            </div>
-            <div class="colonne-info">
-                <h2>{% trans "Créez un compte pour" %}<br>  {% trans "créer vos cartes !" %} </h2>
-                <h3> {% trans "Vous avez déjà un compte ?" %} </h3>
-                <p><a href="{% url 'projet:connexion-view' %}"> {% trans "Connectez-vous" %} </a></p>
-            </div>
+        </div>
+        <div class="colonne-info">
+            <h2>{% trans "Créez un compte pour" %}<br> {% trans "créer vos cartes !" %} </h2>
+            <h3> {% trans "Vous avez déjà un compte ?" %} </h3>
+            <p><a href="{% url 'projet:connexion-view' %}"> {% trans "Connectez-vous" %} </a></p>
         </div>
     </div>
+</div>
+
 </html>
 {% endblock %}

@@ -30,6 +30,7 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
+# ajout dee channels pour le déplacement en direct et du projet pour
 INSTALLED_APPS = [
     'daphne',
     'django.contrib.admin',
@@ -71,6 +72,8 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'projet_prog_web.wsgi.application'
+
+# pour channels
 ASGI_APPLICATION = 'projet_prog_web.asgi.application'
 
 CHANNEL_LAYERS = {

@@ -1,3 +1,5 @@
+# Définit les routes WebSocket de l'application.
+
 from django.urls import path
 from . import consumers
 

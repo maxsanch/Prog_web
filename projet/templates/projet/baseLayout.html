@@ -1,37 +1,40 @@
 <!DOCTYPE html>
 {% load static %}
 <html lang="{{ LANGUAGE_CODE }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <title>{% block title %} {% endblock %}</title>
 
     {% block styles %}
-        <link rel="stylesheet" href="{% static 'projet/style.css' %}">
-        <link rel="stylesheet" href="{% static 'projet/styleResponsif.css' %}">
+    <link rel="stylesheet" href="{% static 'projet/style.css' %}">
+    <link rel="stylesheet" href="{% static 'projet/styleResponsif.css' %}">
     {% endblock %}
 </head>
+
 <body>
     <form action="{% url 'set_language' %}" method="post">
-    {% csrf_token %}
+        {% csrf_token %}
 
-    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
 
-    <select name="language" class="changementLangue" onchange="this.form.submit()">
-        <option value="fr" {% if request.LANGUAGE_CODE == 'fr' %}selected{% endif %}>
-            Français
-        </option>
+        <select name="language" class="changementLangue" onchange="this.form.submit()">
+            <option value="fr" {% if request.LANGUAGE_CODE=='fr' %}selected{% endif %}>
+                Français
+            </option>
 
-        <option value="en" {% if request.LANGUAGE_CODE == 'en' %}selected{% endif %}>
-            English
-        </option>
-    </select>
+            <option value="en" {% if request.LANGUAGE_CODE=='en' %}selected{% endif %}>
+                English
+            </option>
+        </select>
     </form>
     {% block content %} {% endblock %}
 
     {% block js %}
-        <script type="text/javascript" src="{% static 'projet/script.js' %}"></script>
+    <script type="text/javascript" src="{% static 'projet/script.js' %}"></script>
     {% endblock %}
 </body>
+
 </html>

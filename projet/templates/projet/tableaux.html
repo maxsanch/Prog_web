@@ -102,7 +102,8 @@
                 <p>{{ categorie.description }}</p>
                 <div class="cards">
                     {% for card in categorie.cartes.all %}
-                    <div class="card {% if user in card.collaborateurs.all %}MyTask{% endif %}" draggable="true" data-id="{{ card.id }}">
+                    <div class="card {% if user in card.collaborateurs.all %}MyTask{% endif %}" draggable="true"
+                        data-id="{{ card.id }}">
                         <div class="header_card">
                             <h4>{{ card.title }}</h4>
                             {% if card.creator == user %}
@@ -115,21 +116,22 @@
                             {{ card.content }}
                         </p>
                         {% if card.collaborateurs.all %}
-                            <p class="bold">Collaborateurs :</p>
-                            {% for collaborateur in card.collaborateurs.all %}
-                            <div class="collab">
-                                <div class="sidOne">
-                                    {{ collaborateur.first_name }}
-                                </div>
-                                <div class="sidOne">
-                                    {% if card.creator == user %}
-                                        <a href="{% url 'projet:removeUserFromCard' tableau.id card.id collaborateur.id %}" class="removeUser">
-                                            <img src="{% static 'projet/icons/fill.svg' %}" alt="poubelle supprimer membres">
-                                        </a>
-                                    {% endif %}
-                                </div>
+                        <p class="bold">Collaborateurs :</p>
+                        {% for collaborateur in card.collaborateurs.all %}
+                        <div class="collab">
+                            <div class="sidOne">
+                                {{ collaborateur.first_name }}
                             </div>
-                            {% endfor %}
+                            <div class="sidOne">
+                                {% if card.creator == user %}
+                                <a href="{% url 'projet:removeUserFromCard' tableau.id card.id collaborateur.id %}"
+                                    class="removeUser">
+                                    <img src="{% static 'projet/icons/fill.svg' %}" alt="poubelle supprimer membres">
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
                         {% endif %}
                         {% if card.creator == user or is_admin %}
                         <a class="danger" href="{% url 'projet:CardDeletion' tableau.id card.id %}">Supprimer</a>
@@ -146,13 +148,14 @@
 
                     <div class="selectionMembres">
                         {% if utilisateurs %}
-                            {% for utilisateur in utilisateurs %}
-                            <label>
-                                 {{ utilisateur.user.first_name }} <input type="checkbox" class="checkB" name="collaborateurs" value="{{ utilisateur.user.id }}">
-                            </label>
-                            {% endfor %}
+                        {% for utilisateur in utilisateurs %}
+                        <label>
+                            {{ utilisateur.user.first_name }} <input type="checkbox" class="checkB"
+                                name="collaborateurs" value="{{ utilisateur.user.id }}">
+                        </label>
+                        {% endfor %}
                         {% else %}
-                            <p>Aucun utilisateurs dans le tableau</p>
+                        <p>Aucun utilisateurs dans le tableau</p>
                         {% endif %}
                     </div>
 

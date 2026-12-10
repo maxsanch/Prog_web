@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views
 
-
+# urls du projet 
 app_name='projet'
 urlpatterns = [
     path('', views.welcome, name='welcome-view'),
@@ -28,7 +28,6 @@ urlpatterns = [
     path("profile/", views.editProfile, name="profile"),
     path("profile/password/", views.profilePassword, name="profilePassword"),
     path("profile/preferences/", views.profilePreferences, name="profilePreferences"),
-    path("profile/tables/", views.profileTables, name="profileTables"),
     path("handleProfile/", views.handleProfile, name="handleProfile"),
     path("removeUserFromCard/<int:tableauId>/<int:cardId>/<int:userId>", views.removeUserFromCard, name="removeUserFromCard"),
     path("handlePassword/", views.handlePassword, name="handlePassword"),

@@ -31,7 +31,8 @@
     {% csrf_token %}
     <div class="infos">
         <div class="champs">
-            <label for="Prenom">Prénom</label> <input type="text" id="Prenom" name="prenom" value="{{ user.first_name }}" required>
+            <label for="Prenom">Prénom</label> <input type="text" id="Prenom" name="prenom"
+                value="{{ user.first_name }}" required>
         </div>
 
         <div class="champs">
@@ -48,7 +49,7 @@
     <p class="astuce">ℹ️ Pour changer ton mot de passe, va dans l'onglet « Mot de passe ».</p>
 
     {% if error %}
-        <p class="error">{{ error }}</p>
+    <p class="error">{{ error }}</p>
     {% endif %}
 
     <div class="actions">

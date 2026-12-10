@@ -1,21 +1,26 @@
 # imports
 
-from django.contrib.auth.hashers import make_password, check_password
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import HttpResponse, HttpResponseRedirect, Http404
+
 from django.template import Template, Context
-from django.contrib.auth import logout
 from django.urls import reverse
 from django.contrib import messages
+
 from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.hashers import make_password, check_password
+from django.contrib.auth import logout
+
+from django.views.decorators.http import require_POST
 from django.core.exceptions import ValidationError
 
 from .models import Categorie, Tableau, Utilisateur, Card, Membership
-from django.views.decorators.http import require_POST
 
+# pour wbsockets 
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
 
+# pour les photos de profil
 from PIL import Image
 
 # Create your views here.
@@ -23,6 +28,7 @@ from PIL import Image
 # Fonctions pour aller plus vite globalement
 
 def get_current_user(request):
+    # récupère l'utilisateur si connecté et le renvoie si il l'est
     user_id = request.session.get('user_id')
     if not user_id:
         return None
@@ -41,7 +47,9 @@ def is_admin_tab(user, tableau):
         role=Membership.Role.ADMIN
     ).exists()
 
-# Vues d'accueil
+##############################
+# VUE POUR LA PAGE TABLEAUX #
+##############################
 
 def welcome(request, tableauId=None):
     # Si l'utilisateur n'est pas connecté, on le renvoie vers la page de connexion
@@ -49,6 +57,7 @@ def welcome(request, tableauId=None):
     if user is None:
         return render(request, 'projet/index.html')
 
+    # on récupère tout les tableaux de l'utilisateur et potentiellement les catégories si un tableau est ouvert
     tableaux = user.tableaux.all()
     tableau=None
     categories=[]
@@ -69,6 +78,8 @@ def welcome(request, tableauId=None):
             }
             for membership in members
         ]
+    
+    # on donne tout au template
 
     context = {
         'user': user,
@@ -80,8 +91,10 @@ def welcome(request, tableauId=None):
     }
 
     return render(request, 'projet/tableaux.html', context)
-    
-# Connexion et inscription
+
+############################ 
+# CONNEXION ET INSCRIPTION #
+############################
 
 def connexion(request):
     # anti douilleurs (même si il ne devrait rien faire de dangereux en mettant /connexion dans l'URL)
@@ -99,9 +112,11 @@ def inscription(request):
     return render(request, 'projet/inscription.html')
 
 def handleConnexion(request):
+    # on récupère les datas des formulaires
     email = request.POST.get("mail")
     password = request.POST.get("password")
 
+    # on test si l'utilisateur existe
     try:
         user = Utilisateur.objects.get(email=email)
     except Utilisateur.DoesNotExist:
@@ -109,6 +124,7 @@ def handleConnexion(request):
             "error": "Cet utilisateur n'existe pas."
         })
 
+    # on test le password
     if user and check_password(password, user.password):
         request.session.cycle_key()
         request.session['user_id'] = user.id
@@ -119,6 +135,7 @@ def handleConnexion(request):
     })
 
 def handleInscription(request):
+    # on récupère les datas des formulaires
     firstName = request.POST.get('prenom')
     lastName = request.POST.get('nom')
     email = request.POST.get('mail')
@@ -137,6 +154,7 @@ def handleInscription(request):
             'error': " ".join(e.messages)
         })
 
+    # si l'utilisateur a pas la même email qu'un autre on le crée
     user = Utilisateur.objects.create(
         first_name=firstName,
         last_name=lastName,
@@ -145,6 +163,7 @@ def handleInscription(request):
     )
     user.save()
 
+    # pour ouvrir une session et le maintenir connecté
     request.session['user_id'] = user.id
     request.session.cycle_key()
 
@@ -154,13 +173,17 @@ def deconnexion(request):
     request.session.flush()
     return redirect('projet:welcome-view')
 
-# Ajouts de cartes
+##########
+# AJOUTS #
+##########
 
+# nouveau tableau
 def createNewTable(request):
     user = get_current_user(request)
     if user is None:
         return redirect('projet:welcome-view')
 
+    # à partir des datas on crée un tableau et on ajoute une ligne à member ship définissant notre admin du tableau
     formname = request.POST.get('name')
     formcontent = request.POST.get('content')
 
@@ -179,10 +202,13 @@ def createNewTable(request):
 
     return redirect('projet:tableau-view', tableau.id)
 
+# nouvelle catégorie
 def createNewCategory(request, tableauId):
     user = get_current_user(request)
     if user is None:
         return redirect('projet:welcome-view')
+    
+    # on l'ajout à un tableau, lee user id permet d'être certain qu'un user n'essaie pas de pirater un tableau auter que le sien
     tableau = get_object_or_404(Tableau, id=tableauId, users__id=user.id)
 
     Categorie.objects.create(
@@ -193,15 +219,16 @@ def createNewCategory(request, tableauId):
     )
 
     messages.success(request, "Catégorie créée.")
-
     return redirect('projet:tableau-view', tableauId)
 
+# nouvelle carte
 def createNewCard(request, CategorieId, tableauId):
     user = get_current_user(request)
 
     if user is None:
         return redirect('projet:welcome-view')
     
+    # même principe que pour les tableaux
     tableau = get_object_or_404(Tableau, id=tableauId, users=user)
     categorie = get_object_or_404(Categorie, id=CategorieId, tableau=tableau)
 
@@ -217,11 +244,11 @@ def createNewCard(request, CategorieId, tableauId):
     # vérif coté back pour savoir si l'utilisateur est bien dans ce tableau (éviter les tentativees de bidouillages)
     collaborateurs = tableau.users.filter(id__in=collaborateurs_liste)
     card.collaborateurs.set(collaborateurs)
-
     messages.success(request, "Carte ajoutée.")
 
     return redirect('projet:tableau-view', tableauId)
 
+# ajouter un utilisateur à un tableau
 def addmembers(request, tableauId):
     current_user = get_current_user(request)
     if current_user is None:
@@ -229,15 +256,18 @@ def addmembers(request, tableauId):
 
     tableau = get_object_or_404(Tableau, id=tableauId, users=current_user)
 
+    # vérifier si admin coté back
     if not is_admin_tab(current_user, tableau):
         return redirect('projet:tableau-view', tableauId)
     
+    # existance de l'utilisateur 
     try:
         new_user = Utilisateur.objects.get(email=request.POST.get('mail'))
     except Utilisateur.DoesNotExist:
         messages.error(request, "L'utilisateur n'existe pas.")
         return redirect('projet:tableau-view', tableauId)
 
+    # permet dee récupérer soit les informations soit le fait d'avoir été created 
     membership, created = Membership.objects.get_or_create(
         user=new_user,
         tableau=tableau,
@@ -253,6 +283,7 @@ def addmembers(request, tableauId):
 
     return redirect('projet:tableau-view', tableauId)
 
+# supprimer un tableau 
 def TableDeletion(request, tableauId):
     user = get_current_user(request)
 
@@ -268,6 +299,7 @@ def TableDeletion(request, tableauId):
     messages.success(request, "tableau supprimé.")
     return redirect('projet:welcome-view')
 
+# supprimer une catégorie
 def CategoryDeletion(request, tableauId, CategorieId):
     user = get_current_user(request)
 
@@ -284,6 +316,7 @@ def CategoryDeletion(request, tableauId, CategorieId):
     messages.success(request, "tableau supprimée.")
     return redirect('projet:tableau-view', tableauId)
 
+# supprimer une carte
 def CardDeletion(request, tableauId, cardId):
     user = get_current_user(request)
 
@@ -296,6 +329,7 @@ def CardDeletion(request, tableauId, cardId):
     messages.success(request, "carte supprimée.")
     return redirect('projet:tableau-view', tableauId)
 
+# modification de cartes
 def editCard(request, tableauId, cardId):
     user = get_current_user(request)
 
@@ -311,6 +345,7 @@ def editCard(request, tableauId, cardId):
 
     return redirect('projet:tableau-view', tableauId)
 
+# modifier une catégorie 
 def editCategorie(request, tableauId, CategorieId):
     user = get_current_user(request)
 
@@ -329,6 +364,7 @@ def editCategorie(request, tableauId, CategorieId):
     messages.success(request, "Catégorie modifiée.")
     return redirect('projet:tableau-view', tableauId)
 
+# modifier un tableau
 def editTab(request, tableauId):
     user = get_current_user(request)
 
@@ -345,6 +381,7 @@ def editTab(request, tableauId):
     messages.success(request, "Tableau modifié.")
     return redirect('projet:tableau-view', tableauId)
 
+# gérer coté back le changement de catégorie erpris du fetch du js
 def changeCategory(request, tableauId, CategorieId, cardId):
     user = get_current_user(request)
 
@@ -364,6 +401,7 @@ def changeCategory(request, tableauId, CategorieId, cardId):
     card.categorie = categorie
     card.save()
 
+    # gérer le direct : envoyer les données a traiter sur les autres clients
     channel_layer = get_channel_layer()
 
     async_to_sync(channel_layer.group_send)(
@@ -377,6 +415,7 @@ def changeCategory(request, tableauId, CategorieId, cardId):
 
     return HttpResponse(status=200)
 
+# modifier son profil
 def editProfile(request):
     user = get_current_user(request)
 
@@ -385,6 +424,7 @@ def editProfile(request):
 
     return render(request, 'projet/profile.html', get_profile_context(user))
 
+# modifier le mdp
 def profilePassword(request):
     user = get_current_user(request)
 
@@ -393,6 +433,7 @@ def profilePassword(request):
 
     return render(request, 'projet/profilePassword.html', get_profile_context(user))
 
+# vue pour modifier les préférences theme
 def profilePreferences(request):
     user = get_current_user(request)
 
@@ -401,16 +442,9 @@ def profilePreferences(request):
 
     return render(request, 'projet/profilePreferences.html', get_profile_context(user))
 
-def profileTables(request):
-    user = get_current_user(request)
-
-    if user is None:
-        return redirect('projet:welcome-view')
-
-    return render(request, 'projet/profileTables.html', get_profile_context(user))
-
+# supprimer un utilisateur du tableau
 def removeUser(request, tableauId, userId):
-    # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
+    # me car l'user est différent
     me = get_current_user(request)
 
     if me is None:
@@ -422,18 +456,19 @@ def removeUser(request, tableauId, userId):
     if tableau is None:
         return HttpResponse(status=403)
 
+    # évite de s'auto ban (il faut passer par quitter)
     if me.email == userToRemove.email:
         messages.error(request, "Vous ne pouvez pas vous bannir vous même.")
         return redirect('projet:tableau-view', tableauId)
-        
+    
+    # on récupère le membre et on enlève sa ligne de membership
     membreToRemove = get_object_or_404(Membership, tableau=tableau, user=userToRemove)
-
     membreToRemove.delete()
 
     return redirect('projet:tableau-view', tableauId)
 
+# quitter un tableau (marche presque pareil que removeUser, je préférais faire deux fonctions distinctes)
 def leftTable(request, tableauId):
-    # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
     user = get_current_user(request)
 
     if user is None:
@@ -453,8 +488,8 @@ def leftTable(request, tableauId):
     
     return redirect('projet:welcome-view')
 
+# pour upgrade un utilisateur au rang d'admin si on l'est soi même
 def upgradeUser(request, tableauId, userId):
-    # permet de quitter un tableau OU de supprimer un utilisateur du tableau si on est admin
     me = get_current_user(request)
 
     if me is None:
@@ -553,6 +588,7 @@ def handlePassword(request):
 
     return redirect('projet:profilePassword')
 
+# supprimer un collaborateur d'une carte
 def removeUserFromCard(request, tableauId, cardId, userId):
     user = get_current_user(request)
 

@@ -1,7 +1,7 @@
 import re
 from django.core.exceptions import ValidationError
 
-
+# Classe pour tester la compléxité des mdp coté back (éviter les détournements coté js)
 class ComplexityValidator:
 
     def validate(self, password, user=None):
