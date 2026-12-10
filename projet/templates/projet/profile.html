@@ -13,9 +13,17 @@
 
 <div class="edit-profile-image">
     <div class="profile-image reduce-profile-image">
+        {% if user.photo %}
+        <img src="{{ user.photo.url }}" alt="Photo de profil">
+        {% else %}
         <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
+        {% endif %}
     </div>
-    <button class="btn-sec" type="button">Changer la photo</button>
+    <form method="post" action="{% url 'projet:handlePhoto' %}" enctype="multipart/form-data" id="photo-form">
+        {% csrf_token %}
+        <label for="photo" class="btn-sec">Changer la photo</label>
+        <input type="file" id="photo" name="photo" accept="image/png, image/jpeg" hidden>
+    </form>
     <p>JPG ou PNG, 2 Mo max.</p>
 </div>
 

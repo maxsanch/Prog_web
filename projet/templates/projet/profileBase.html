@@ -16,7 +16,11 @@
 
         <div class="profile-details">
             <div class="profile-image">
+                {% if user.photo %}
+                <img src="{{ user.photo.url }}" alt="Photo de profil">
+                {% else %}
                 <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
+                {% endif %}
             </div>
             <div class="profile-name">
                 <h2>{{ user.first_name }} {{ user.last_name }}</h2>
@@ -44,13 +48,14 @@
             <nav>
                 <a href="{% url 'projet:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Mon profil</a>
                 <a href="{% url 'projet:profilePassword' %}" class="{% if request.resolver_match.url_name == 'profilePassword' %}active{% endif %}">Mot de passe</a>
-                <a href="">Préférences</a>
-                <a href="">Mes tableaux</a>
+                <a href="{% url 'projet:profilePreferences' %}" class="{% if request.resolver_match.url_name == 'profilePreferences' %}active{% endif %}">Préférences</a>
             </nav>
+
             <div class="separator"></div>
+
             <nav>
-                <a href="">Se déconnecter</a>
-                <a href="">Supprimer mon compte</a>
+                <a href="{% url 'projet:deconnexion' %}">Se déconnecter</a>
+                <button type="button" id="suppression">Supprimer mon compte</button>
             </nav>
         </div>
 
@@ -62,4 +67,19 @@
         {% block profile_content %}{% endblock %}
     </div>
 </div>
+
+<div class="cache"></div>
+
+<form id="deleteAccountForm" class="formulaireTableaux hidden" method="post" action="{% url 'projet:handleDeleteAccount' %}">
+    {% csrf_token %}
+    <h3>Supprimer mon compte</h3>
+    <p>Cette action est définitive. Tes tableaux personnels, tes cartes et ta photo seront supprimés.</p>
+    <input type="password" name="password" placeholder="Confirme avec ton mot de passe" required>
+
+    <div class="actions">
+        <button type="button" class="btn-sec CloseForm">Annuler</button>
+        <button type="submit" class="btn-danger">Supprimer définitivement</button>
+    </div>
+
+</form>
 {% endblock %}

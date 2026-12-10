@@ -16,6 +16,8 @@ from django.views.decorators.http import require_POST
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
 
+from PIL import Image
+
 # Create your views here.
 
 # Fonctions pour aller plus vite globalement
@@ -551,8 +553,6 @@ def handlePassword(request):
 
     return redirect('projet:profilePassword')
 
-
-
 def removeUserFromCard(request, tableauId, cardId, userId):
     user = get_current_user(request)
 
@@ -576,3 +576,66 @@ def removeUserFromCard(request, tableauId, cardId, userId):
 
 
     return redirect('projet:tableau-view', tableauId)
+
+#Pour l'ajout d'une photo de profil
+@require_POST
+def handlePhoto(request):
+
+    user = get_current_user(request)
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    photo = request.FILES.get('photo')
+    context = get_profile_context(user)
+
+    if photo is None:
+        context['error'] = 'Aucun fichier reçu.'
+        return render(request, 'projet/profile.html', context)
+
+    # verifier la taille en dessous de 2mo
+    if photo.size > 2 * 1024 * 1024:
+        context['error'] = 'La photo ne doit pas dépasser 2 Mo.'
+        return render(request, 'projet/profile.html', context)
+
+    # le fichier doit etre png ou jpeg
+    try:
+        image = Image.open(photo)
+        image.verify()
+        if image.format not in ('PNG', 'JPEG'):
+            raise ValueError
+    except Exception:
+        context['error'] = 'Le fichier doit être une image PNG ou JPG.'
+        return render(request, 'projet/profile.html', context)
+
+    photo.seek(0)
+
+    if user.photo:
+        user.photo.delete(save=False)
+
+    user.photo = photo
+    user.save()
+
+    return redirect('projet:profile')
+
+# Pour la suppression du compte
+@require_POST
+def handleDeleteAccount(request):
+    user = get_current_user(request)
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    if not check_password(request.POST.get('password', ''), user.password):
+        messages.error(request, "Mot de passe incorrect, le compte n'a pas été supprimé.")
+        return redirect('projet:profile')
+
+    for tableau in user.tableaux.all():
+        if tableau.users.count() == 1:
+            tableau.delete()
+
+    if user.photo:
+        user.photo.delete(save=False)
+
+    user.delete()
+    request.session.flush()
+
+    return redirect('projet:welcome-view')

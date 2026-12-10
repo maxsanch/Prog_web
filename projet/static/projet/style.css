@@ -803,7 +803,14 @@ textarea {
     color: black;
 }
 
-.profile-name {
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-name{
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -839,7 +846,12 @@ textarea {
     margin-top: 16px;
 }
 
-.card-profile-nav nav a {
+.card-profile-nav .separator{
+    margin: 10px;
+}
+
+.card-profile-nav nav a,
+.card-profile-nav nav button{
     display: flex;
     align-items: center;
     height: 42px;
@@ -848,7 +860,20 @@ textarea {
     transition: background 0.2s ease-in-out;
 }
 
-.card-profile-nav a:hover {
+.card-profile-nav nav button {
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    width: 100%;
+}
+
+.card-profile-nav a:hover,
+.card-profile-nav button:hover {
+    background: var(--hover-bg);
+}
+
+.card-profile-nav a:hover{
     background: var(--hover-bg);
 }
 
@@ -867,7 +892,11 @@ textarea {
     width: 100%;
 }
 
-.profile-header {
+#photo-form {
+    width: auto;
+}
+
+.profile-header{
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -891,7 +920,7 @@ textarea {
     gap: 20px;
 }
 
-.edit-profile-image button {
+.edit-profile-image .btn-sec{
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1041,8 +1070,7 @@ textarea {
     color: var(--text);
 
     cursor: pointer;
-    transition: 
-        background 0.25s ease,
+    transition: background 0.25s ease,
         border-color 0.25s ease,
         transform 0.2s ease,
         box-shadow 0.25s ease;
@@ -1110,4 +1138,110 @@ textarea {
 /* Animation légère de sélection */
 .selectionMembres input[type="checkbox"]:active {
     transform: scale(0.9);
+}
+
+#suppression{
+    color: red;
+}
+
+.line-theme{
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    width: 100%;
+}
+
+.line-theme-text{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.line-theme-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: var(--hover-bg);
+}
+
+.line-theme-button button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 3px 22px;
+    border-radius: 50px;
+    font: inherit;
+    transition: background 0.2s, color 0.2s;
+}
+
+.line-theme-button button:hover {
+    color: var(--text);
+}
+
+.line-theme-button button.active {
+    background: var(--button-gradient);
+    color: var(--text-on-button);
+}
+
+.line-theme-button button{
+    cursor: pointer;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: var(--error);
+}
+
+.btn-profile{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid var(--hover-bg);
+    cursor: pointer;
+}
+
+.btn-profile:hover{
+    background: var(--hover-bg);
+}
+
+.btn-profile .profile-image{
+    width: 40px;
+    height: 40px;
+    margin-top: 0;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.btn-profile .profile-name{
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+}
+
+.btn-profile .profile-name h2 {
+    font-size: 14px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.btn-profile .profile-name p,
+.btn-profile .profile-name a {
+    font-size: 12px;
+    color: #6B4FE0;
 }

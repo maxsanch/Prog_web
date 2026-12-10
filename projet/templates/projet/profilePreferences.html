@@ -1,5 +1,32 @@
 {% extends "projet/profileBase.html" %}
 
+{% load static %}
+
 {% block title %}Gestio - Mes préférences{% endblock %}
 
 {% block profile_content %}
+
+<h2>Mes Préférences</h2>
+<p>Personnalise ton expérience sur Gestio</p>
+
+<div class="separator"></div>
+
+<div class="line-theme">
+    <div class="line-theme-text">
+        <h4>Thème</h4>
+        <p>Choisis l'apparence de l'interface</p>
+    </div>
+
+    <div class="line-theme-button">
+        <button type="button" class="theme-choice-inline" data-theme="dark">
+            <img src="{% static 'projet/icons/moon.svg' %}" class="theme-icon" alt="">
+            Sombre
+        </button>
+        <button type="button" class="theme-choice-inline" data-theme="light">
+            <img src="{% static 'projet/icons/sun.svg' %}" class="theme-icon" alt="">
+            Clair
+        </button>
+    </div>
+</div>
+
+{% endblock %}

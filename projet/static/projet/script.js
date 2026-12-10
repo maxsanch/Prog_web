@@ -64,6 +64,8 @@ function toggleTheme() {
 bouton?.addEventListener("click", toggleTheme);
 
 
+
+
 // fonction pour checker la validité des mots de passes (oui il faut que l'application soit sécurisé quand
 // meme sinon c'est pas cyber...)
 
@@ -197,6 +199,32 @@ function fermerMenu() {
     document.querySelector(".page-cards").classList.toggle("menu-closed")
 }
 
+// fonction pour changer le theme dans les préférences
+
+const boutonTheme = document.querySelectorAll(".theme-choice-inline")
+
+function updateTheme() {
+    const currentTheme = html.classList.contains("light") ? "light" : "dark";
+
+    boutonTheme.forEach(bouton => {
+        bouton.classList.toggle("active", bouton.dataset.theme === currentTheme);
+    })
+}
+
+boutonTheme.forEach(bouton => {
+    bouton.addEventListener("click", () => {
+        if (bouton.dataset.theme === "light") {
+            html.classList.add("light");
+        } else {
+            html.classList.remove("light");
+        }
+
+        localStorage.setItem("theme", bouton.dataset.theme);
+        updateTheme();
+    });
+});
+
+updateTheme();
 // Faire en sorte que sur mobile le menu soit fermé par défaut (plus ergo)
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -205,3 +233,26 @@ document.addEventListener("DOMContentLoaded", () => {
         pageCards.classList.add("menu-closed");
     }
 });
+
+// pour upload une photo
+
+const photo = document.querySelector("#photo");
+const photoForm = document.querySelector("#photo-form");
+
+function uploadPhoto(){
+    photoForm.submit();
+}
+
+if (photo) {
+    photo.addEventListener("change", uploadPhoto);
+}
+
+// Suppression du compte
+
+document.querySelector("#suppression")?.addEventListener("click", showDeleteAccount)
+
+function showDeleteAccount() {
+
+    document.querySelector("#deleteAccountForm").classList.add("show")
+    document.querySelector(".cache").classList.add("show")
+}
