@@ -21,11 +21,11 @@
                     <p class="error">{{ error }}</p>
                     {% endif %}
                     <ul class="password-rules">
-                        <li id="rule-length">Au moins 12 caractères</li>
-                        <li id="rule-majuscule">1 Majuscule</li>
-                        <li id="rule-minuscule">1 Minuscule</li>
-                        <li id="rule-chiffre">1 Chiffre</li>
-                        <li id="rule-caractere-special">1 Caractère spécial</li>
+                        <li id="rule-length">{% trans "Au moins 12 caractères"%}</li>
+                        <li id="rule-majuscule">{% trans "1 Majuscule" %}</li>
+                        <li id="rule-minuscule">{% trans "1 Minuscule" %}</li>
+                        <li id="rule-chiffre">{% trans "1 Chiffre" %}</li>
+                        <li id="rule-caractere-special">{% trans "1 Caractère spécial" %}</li>
                     </ul>
                     <div class="infos">
                         <input type="text" id="Prenom" name="prenom" placeholder="Prénom" required>
@@ -36,7 +36,7 @@
 
                     <input type="password" id="password" name="password" placeholder="le mot de passe" required>
 
-                    <button class="btn-prim">Créer mon compte</button>
+                    <button class="btn-prim"> {% trans "Créer mon compte" %} </button>
 
 
                 </form>
@@ -45,9 +45,9 @@
 
             </div>
             <div class="colonne-info">
-                <h2>Créez un compte pour <br> créer vos cartes !</h2>
-                <h3>Vous avez déjà un compte ?</h3>
-                <p><a href="{% url 'projet:connexion-view' %}">Connectez-vous</a></p>
+                <h2>{% trans "Créez un compte pour" %}<br>  {% trans "créer vos cartes !" %} </h2>
+                <h3> {% trans "Vous avez déjà un compte ?" %} </h3>
+                <p><a href="{% url 'projet:connexion-view' %}"> {% trans "Connectez-vous" %} </a></p>
             </div>
         </div>
     </div>
