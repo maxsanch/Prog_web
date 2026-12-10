@@ -13,6 +13,9 @@ from django.core.exceptions import ValidationError
 from .models import Categorie, Tableau, Utilisateur, Card, Membership
 from django.views.decorators.http import require_POST
 
+from channels.layers import get_channel_layer
+from asgiref.sync import async_to_sync
+
 # Create your views here.
 
 # Fonctions pour aller plus vite globalement
@@ -170,6 +173,8 @@ def createNewTable(request):
         role='ADMIN'
     )
 
+    messages.success(request, "Tableau créé.")
+
     return redirect('projet:tableau-view', tableau.id)
 
 def createNewCategory(request, tableauId):
@@ -185,6 +190,8 @@ def createNewCategory(request, tableauId):
         tableau=tableau
     )
 
+    messages.success(request, "Catégorie créée.")
+
     return redirect('projet:tableau-view', tableauId)
 
 def createNewCard(request, CategorieId, tableauId):
@@ -194,15 +201,22 @@ def createNewCard(request, CategorieId, tableauId):
         return redirect('projet:welcome-view')
     
     tableau = get_object_or_404(Tableau, id=tableauId, users=user)
-
     categorie = get_object_or_404(Categorie, id=CategorieId, tableau=tableau)
 
-    Card.objects.create(
+    card = Card.objects.create(
         title=request.POST.get('name'),
         content=request.POST.get('content'),
         creator=user,
         categorie=categorie
     )
+
+    collaborateurs_liste = request.POST.getlist("collaborateurs")
+
+    # vérif coté back pour savoir si l'utilisateur est bien dans ce tableau (éviter les tentativees de bidouillages)
+    collaborateurs = tableau.users.filter(id__in=collaborateurs_liste)
+    card.collaborateurs.set(collaborateurs)
+
+    messages.success(request, "Carte ajoutée.")
 
     return redirect('projet:tableau-view', tableauId)
 
@@ -249,6 +263,7 @@ def TableDeletion(request, tableauId):
         return redirect('projet:tableau-view', tableauId)
 
     tableau.delete()
+    messages.success(request, "tableau supprimé.")
     return redirect('projet:welcome-view')
 
 def CategoryDeletion(request, tableauId, CategorieId):
@@ -264,6 +279,7 @@ def CategoryDeletion(request, tableauId, CategorieId):
         return redirect('projet:tableau-view', tableauId)
 
     categorie.delete()
+    messages.success(request, "tableau supprimée.")
     return redirect('projet:tableau-view', tableauId)
 
 def CardDeletion(request, tableauId, cardId):
@@ -275,6 +291,7 @@ def CardDeletion(request, tableauId, cardId):
     carte = get_object_or_404(Card, id=cardId, creator=user)
     
     carte.delete()
+    messages.success(request, "carte supprimée.")
     return redirect('projet:tableau-view', tableauId)
 
 def editCard(request, tableauId, cardId):
@@ -286,9 +303,9 @@ def editCard(request, tableauId, cardId):
     card = get_object_or_404(Card, id=cardId, creator_id=user)
 
     if card:
+        tableau = get_object_or_404(Tableau, id=tableauId, users=user)
         card.content = request.POST.get('content')
         card.title = request.POST.get("title")
-        card.save()
 
     return redirect('projet:tableau-view', tableauId)
 
@@ -307,6 +324,7 @@ def editCategorie(request, tableauId, CategorieId):
         categorie.name = request.POST.get("title")
         categorie.save()
 
+    messages.success(request, "Catégorie modifiée.")
     return redirect('projet:tableau-view', tableauId)
 
 def editTab(request, tableauId):
@@ -322,6 +340,7 @@ def editTab(request, tableauId):
         tableau.name = request.POST.get("title")
         tableau.save()
 
+    messages.success(request, "Tableau modifié.")
     return redirect('projet:tableau-view', tableauId)
 
 def changeCategory(request, tableauId, CategorieId, cardId):
@@ -332,7 +351,7 @@ def changeCategory(request, tableauId, CategorieId, cardId):
 
     tableau = get_object_or_404(Tableau, id=tableauId, users=user)
     card = get_object_or_404(Card, id=cardId)
-    categorie = get_object_or_404(Categorie, id=CategorieId)
+    categorie = get_object_or_404(Categorie, id=CategorieId, tableau=tableau)
 
     if categorie.tableau_id != tableau.id:
         return HttpResponse(status=403)
@@ -343,7 +362,18 @@ def changeCategory(request, tableauId, CategorieId, cardId):
     card.categorie = categorie
     card.save()
 
-    return 0
+    channel_layer = get_channel_layer()
+
+    async_to_sync(channel_layer.group_send)(
+        f"tableau_{tableauId}",
+        {
+            "type": "card_moved",
+            "card_id": card.id,
+            "category_id": categorie.id
+        }
+    )
+
+    return HttpResponse(status=200)
 
 def editProfile(request):
     user = get_current_user(request)
@@ -416,6 +446,8 @@ def leftTable(request, tableauId):
     membreToRemove = get_object_or_404(Membership, tableau=tableau, user=userToRemove)
 
     membreToRemove.delete()
+
+    messages.success(request, "Vous avez quitté le tableau.")
     
     return redirect('projet:welcome-view')
 
@@ -440,6 +472,8 @@ def upgradeUser(request, tableauId, userId):
 
     membreToUp.role = "ADMIN"
     membreToUp.save()
+
+    messages.success(request, "L'utilsateur a bien été promu")
 
     return redirect('projet:tableau-view', tableauId)
 
@@ -517,3 +551,28 @@ def handlePassword(request):
 
     return redirect('projet:profilePassword')
 
+
+
+def removeUserFromCard(request, tableauId, cardId, userId):
+    user = get_current_user(request)
+
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    tableau = get_object_or_404(Tableau, id=tableauId, users=user)
+    card = get_object_or_404(
+        Card,
+        id=cardId,
+        categorie__tableau=tableau
+    )
+
+    collaborateur = get_object_or_404(
+        tableau.users,
+        id=userId
+    )
+
+    card.collaborateurs.remove(collaborateur)
+    messages.success(request, "Collaborateur retiré.")
+
+
+    return redirect('projet:tableau-view', tableauId)

@@ -57,3 +57,9 @@ class Card(models.Model):
 
     creator = models.ForeignKey(Utilisateur, on_delete=models.CASCADE, related_name="carte_creees")
     categorie = models.ForeignKey(Categorie, on_delete=models.CASCADE, related_name="cartes")
+
+    collaborateurs = models.ManyToManyField(
+        Utilisateur,
+        related_name="carte_colabore",
+        blank=True
+    )

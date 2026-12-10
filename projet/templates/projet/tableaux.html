@@ -89,8 +89,7 @@
                 <p>{{ categorie.description }}</p>
                 <div class="cards">
                     {% for card in categorie.cartes.all %}
-                    <div class="card" draggable="true" data-id="{{ card.id }}">
-
+                    <div class="card {% if user in card.collaborateurs.all %}MyTask{% endif %}" draggable="true" data-id="{{ card.id }}">
                         <div class="header_card">
                             <h4>{{ card.title }}</h4>
                             {% if card.creator == user %}
@@ -102,6 +101,23 @@
                         <p>
                             {{ card.content }}
                         </p>
+                        {% if card.collaborateurs.all %}
+                            <p class="bold">Collaborateurs :</p>
+                            {% for collaborateur in card.collaborateurs.all %}
+                            <div class="collab">
+                                <div class="sidOne">
+                                    {{ collaborateur.first_name }}
+                                </div>
+                                <div class="sidOne">
+                                    {% if card.creator == user %}
+                                        <a href="{% url 'projet:removeUserFromCard' tableau.id card.id collaborateur.id %}" class="removeUser">
+                                            <img src="{% static 'projet/icons/fill.svg' %}" alt="poubelle supprimer membres">
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
                         {% if card.creator == user or is_admin %}
                         <a class="danger" href="{% url 'projet:CardDeletion' tableau.id card.id %}">Supprimer</a>
                         {% endif %}
@@ -114,6 +130,19 @@
                     <div class="formTitle">Créer une carte</div>
                     <input type="text" name="name" required placeholder="Entrez le nom de la carte">
                     <textarea name="content" placeholder="Entrez le contenu de la carte"></textarea>
+
+                    <div class="selectionMembres">
+                        {% if utilisateurs %}
+                            {% for utilisateur in utilisateurs %}
+                            <label>
+                                 {{ utilisateur.user.first_name }} <input type="checkbox" class="checkB" name="collaborateurs" value="{{ utilisateur.user.id }}">
+                            </label>
+                            {% endfor %}
+                        {% else %}
+                            <p>Aucun utilisateurs dans le tableau</p>
+                        {% endif %}
+                    </div>
+
                     <button class="btn-prim">Créer une carte</button>
                 </form>
                 <div class="btn-prim showCardForm" id="{{ categorie.id }}">Créer une carte</div>

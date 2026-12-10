@@ -1,6 +1,6 @@
 // script permettant l'ouverture ou la fermeture des formulaires
-
 // la verification permet d'éviter de tout bloquer si la div n'est pas la
+
 document.querySelector('#tableCreate')?.addEventListener("click", showFormTab)
 document.querySelector('.plus')?.addEventListener("click", showFormTab)
 document.querySelector('#AddCategoriePlus')?.addEventListener("click", showFormCat)
@@ -138,13 +138,6 @@ if(cartes && categories) {
             let carteDep = document.querySelector(".deplacement");
 
             if (carteDep) {
-                this.querySelector(".cards").appendChild(carteDep);
-                
-
-                console.log("carte : "+carteDep.dataset.id)
-                console.log("catégorie : "+categorie.dataset.id)
-                console.log("tableau : "+tabId)
-
                 fetch("/changeCategory/"+tabId+"/"+categorie.dataset.id+"/"+carteDep.dataset.id, {
                     method: "POST",
                     headers: {
@@ -154,6 +147,36 @@ if(cartes && categories) {
             }
         });
         })
+}
+
+// écouter les événements server afin de modifier l'affichage en directe 
+
+let socket = null;
+
+if (tabId) {
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+
+    socket = new WebSocket(
+        `${protocol}//${window.location.host}/ws/tableau/${tabId}/`
+    );
+
+    socket.onmessage = function(event) {
+        const data = JSON.parse(event.data);
+
+        if (data.type === "card_moved") {
+            const carte = document.querySelector(
+                `.card[data-id="${data.card_id}"]`
+            );
+
+            const categorie = document.querySelector(
+                `.liste[data-id="${data.category_id}"]`
+            );
+
+            if (carte && categorie) {
+                categorie.querySelector(".cards").appendChild(carte);
+            }
+        }
+    };
 }
 
 function showAddUserForm() {
