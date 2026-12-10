@@ -13,6 +13,8 @@ from django.core.exceptions import ValidationError
 from .models import Categorie, Tableau, Utilisateur, Card, Membership
 from django.views.decorators.http import require_POST
 
+from PIL import Image
+
 # Create your views here.
 
 # Fonctions pour aller plus vite globalement
@@ -517,3 +519,42 @@ def handlePassword(request):
 
     return redirect('projet:profilePassword')
 
+@require_POST
+def handlePhoto(request):
+
+    user = get_current_user(request)
+    if user is None:
+        return redirect('projet:welcome-view')
+
+    photo = request.FILES.get('photo')
+    context = get_profile_context(user)
+
+    if photo is None:
+        context['error'] = 'Aucun fichier reçu.'
+        return render(request, 'projet/profile.html', context)
+
+    # verifier la taille en dessous de 2mo
+    if photo.size > 2 * 1024 * 1024:
+        context['error'] = 'La photo ne doit pas dépasser 2 Mo.'
+        return render(request, 'projet/profile.html', context)
+
+    # le fichier doit etre png ou jpeg
+    try:
+        image = Image.open(photo)
+        image.verify()
+        if image.format not in ('PNG', 'JPEG'):
+            raise ValueError
+    except Exception:
+        context['error'] = 'Le fichier doit être une image PNG ou JPG.'
+        return render(request, 'projet/profile.html', context)
+
+    photo.seek(0)
+
+    if user.photo:
+        user.photo.delete(save=False)
+
+    user.photo = photo
+    user.save()
+
+    messages.success(request, 'La photo de profil est mise à jour !')
+    return redirect('projet:profile')

@@ -8,6 +8,7 @@ class Utilisateur(models.Model):
     last_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
     password = models.CharField(max_length=255)
+    photo = models.ImageField(upload_to='avatars/', blank=True, null=True)
 
     def __str__(self):
         return self.email

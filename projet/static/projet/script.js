@@ -176,7 +176,6 @@ function fermerMenu() {
     document.querySelector(".page-cards").classList.toggle("menu-closed")
 }
 
-<<<<<<< HEAD
 // fonction pour changer le theme dans les préférences
 
 const boutonTheme = document.querySelectorAll(".theme-choice-inline")
@@ -211,3 +210,16 @@ document.addEventListener("DOMContentLoaded", () => {
         pageCards.classList.add("menu-closed");
     }
 });
+
+// pour upload une photo
+
+const photo = document.querySelector("#photo");
+const photoForm = document.querySelector("#photo-form");
+
+function uploadPhoto(){
+    photoForm.submit();
+}
+
+if (photo) {
+    photo.addEventListener("change", uploadPhoto);
+}

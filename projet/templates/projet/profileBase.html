@@ -16,7 +16,11 @@
 
         <div class="profile-details">
             <div class="profile-image">
+                {% if user.photo %}
+                <img src="{{ user.photo.url }}" alt="Photo de profil">
+                {% else %}
                 <p>{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</p>
+                {% endif %}
             </div>
             <div class="profile-name">
                 <h2>{{ user.first_name }} {{ user.last_name }}</h2>
