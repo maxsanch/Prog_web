@@ -24,7 +24,7 @@ msgstr "Sign up"
 
 #: .\projet\templates\projet\inscription.html:24
 msgid "Au moins 12 caractères"
-msgstr "at least 12 characters"
+msgstr "At least 12 characters"
 
 #: .\projet\templates\projet\inscription.html:25
 msgid "1 Majuscule"
