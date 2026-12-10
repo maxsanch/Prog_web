@@ -791,6 +791,10 @@ textarea {
     margin-top: 16px;
 }
 
+.card-profile-nav .separator{
+    margin: 10px;
+}
+
 .card-profile-nav nav a{
     display: flex;
     align-items: center;
@@ -969,4 +973,54 @@ textarea {
     border-radius: 4px;
     bottom: 50px;
     left: 20%;
+}
+
+#suppression{
+    color: red;
+}
+
+.line-theme{
+    display: grid;
+    grid-template-columns: 600px 1fr;
+    width: 100%;
+}
+
+.line-theme-text{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.line-theme-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    background: var(--hover-bg);
+}
+
+.line-theme-button button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 3px 22px;
+    border-radius: 50px;
+    font: inherit;
+    transition: background 0.2s, color 0.2s;
+}
+
+.line-theme-button button:hover {
+    color: var(--text);
+}
+
+.line-theme-button button.active {
+    background: var(--button-gradient);
+    color: var(--text-on-button);
+}
+
+.line-theme-button button{
+    cursor: pointer;
 }

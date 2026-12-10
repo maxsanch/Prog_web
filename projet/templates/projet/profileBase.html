@@ -44,13 +44,14 @@
             <nav>
                 <a href="{% url 'projet:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">Mon profil</a>
                 <a href="{% url 'projet:profilePassword' %}" class="{% if request.resolver_match.url_name == 'profilePassword' %}active{% endif %}">Mot de passe</a>
-                <a href="">Préférences</a>
-                <a href="">Mes tableaux</a>
+                <a href="{% url 'projet:profilePreferences' %}">Préférences</a>
             </nav>
+
             <div class="separator"></div>
+
             <nav>
-                <a href="">Se déconnecter</a>
-                <a href="">Supprimer mon compte</a>
+                <a href="{% url 'projet:deconnexion' %}">Se déconnecter</a>
+                <a href="" id="suppression">Supprimer mon compte</a>
             </nav>
         </div>
 

@@ -64,6 +64,8 @@ function toggleTheme() {
 bouton?.addEventListener("click", toggleTheme);
 
 
+
+
 // fonction pour checker la validité des mots de passes (oui il faut que l'application soit sécurisé quand
 // meme sinon c'est pas cyber...)
 
@@ -172,3 +174,30 @@ document.querySelector('.smallIcon')?.addEventListener("click", fermerMenu)
 function fermerMenu() {
     document.querySelector(".page-cards").classList.toggle("menu-closed")
 }
+
+// fonction pour changer le theme dans les préférences
+
+const boutonTheme = document.querySelectorAll(".theme-choice-inline")
+
+function updateTheme() {
+    const currentTheme = html.classList.contains("light") ? "light" : "dark";
+
+    boutonTheme.forEach(bouton => {
+        bouton.classList.toggle("active", bouton.dataset.theme === currentTheme);
+    })
+}
+
+boutonTheme.forEach(bouton => {
+    bouton.addEventListener("click", () => {
+        if (bouton.dataset.theme === "light") {
+            html.classList.add("light");
+        } else {
+            html.classList.remove("light");
+        }
+
+        localStorage.setItem("theme", bouton.dataset.theme);
+        updateTheme();
+    });
+});
+
+updateTheme();
