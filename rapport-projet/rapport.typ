@@ -59,6 +59,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 == Fonctionnalités JavaScript
 
+///////////////////////
+// THEME CLAIR, SOMBRE
+///////////////////////
+
 === Thème clair / sombre
 
 - *Développé par :* Johan
@@ -86,6 +90,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Page profil en thème sombre],
 )
 
+///////////////////////
+// OUVERTURE ET FERMETURE DES FORMULAIRES ET LISTE D'UTILISATEURS
+///////////////////////
+
 === Ouverture et fermeture des formulaires et liste d'utilisateurs
 
 - *Développé par :* Maxence
@@ -108,16 +116,21 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Formulaire ouvert],
 )
 
+///////////////////////
+// VERIFICATION DU MOT DE PASSE A L'INSCRIPTION ET A LA MODIFICATION
+///////////////////////
+
+=== Vérification du mot de passe à l'inscription et à la modification
+
 - *Développé par :* Johan
 
 - *Comment :* à chaque caractère tapé, le mot de passe est testé avec des expressions
   régulières (12 caractères, majuscule, minuscule, chiffre, caractère spécial) ; chaque
   règle respectée passe en vert.
 
-- *Limites :* C'est juste une aide visuelle la vérification est contournable, il suffit de désactiver coter serveur la vérification.
-  Mais les mêmes règles sont vérifiées côté serveur par Django.
+- *Limites :* C'est juste une aide visuelle la vérification est contournable en désactivant le javasvcript.
 
-- *Problèmes :* plusieurs champs portaient le même `id`, le script écoutait donc le mauvais
+- *Problèmes :* au moment de coder la fonction j'avais plusieurs champs portaient le même `id`, le script écoutait donc le mauvais
   champ ; j'ai attribué à chaque champ un identifiant unique.
 
 #figure(
@@ -128,6 +141,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   ),
   caption: [Règles du mot de passe respectées (en haut) et non respectées (en bas)],
 )
+
+///////////////////////
+// GERER L'EDITION DES CARTES
+///////////////////////
 
 === Gérer l'édition de cartes
 
@@ -144,6 +161,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   image("../rapport-projet/img/edition.png", width: 80%),
   caption: [Formulaire d'édition],
 )
+
+///////////////////////
+// GERE LE DRAG AND DROP
+///////////////////////
 
 === Gérer le drag and drop
 
@@ -162,6 +183,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Formulaire d'édition],
 )
 
+///////////////////////
+// GERER LE TRANSFERT ET L'ACTUALISATION EN DIRECT
+///////////////////////
+
 === Gérer le transfert et l'actualisation en directe (déplacement de cartes)
 
 - *Développé par :* Maxence
@@ -171,6 +196,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 - *Difficultés :* J'ai eu des difficultés à comprendre le fonctionnement des web socket ce qui m'a valu plusieur heures, cependant, j'ai finalment réussi a l'implémenter sur le déplacement des cartes.
 
 - *Limites :* le déplacement en directe ne concerne que le déplacement de cart eet non la création ou la création de catégories, due a un manque de temps pour tout implémenter.
+
+///////////////////////
+// FERMER LE POP UP DES MESSAGES
+///////////////////////
 
 === Fermer la pop up des messages
 
@@ -183,6 +212,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   image("../rapport-projet/img/popUp.png", width: 80%),
   caption: [Formulaire d'édition],
 )
+
+///////////////////////
+// GERER L'OUVERTURE ET LA FERMETURE DU MENU LATERAL
+///////////////////////
 
 === Gérer l'ouverture et la fermeture du menu latéral
 
@@ -204,6 +237,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Formulaire d'édition],
 )
 
+///////////////////////
+// AJOUTER UNE PHOTO DE PROFIL
+///////////////////////
+
 === Ajouter une photo de profil (envoi automatique)
 
 - *Développé par :* Johan
@@ -212,11 +249,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   Dès qu'une image est sélectionnée, le formulaire est envoyé automatiquement au serveur,
   sans avoir à cliquer sur un bouton « Enregistrer ».
 
-- *Limites :* il n'y a pas d'aperçu de l'image avant l'envoi du fichier : on ne peut pas
-  vérifier ou recadrer la photo avant qu'elle soit enregistrée.
+- *Limites :* L'image est directement uploadée et enregistrée sans avoir la possibilité de la recadrer
 
-- *Problèmes :* l'écouteur d'événement était d'abord placé à l'intérieur de la fonction
-  qu'il devait déclencher, donc il n'était jamais activé ; il a été déplacé en dehors.
+- *Problèmes :* J'ai du regarder comment fonctionnait l'upload de photo avec Django
+  ce qui ma pris un peu de temps avant de le faire fonctionner
 
 #figure(
   image("img/changer-photo.png", width: 80%),
@@ -225,6 +261,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 
 == Fonctionnalités Django
+
+///////////////////////
+// GESTION DES CONNEXIONS ET INSCRIPTIONS
+///////////////////////
 
 === Gestion des connexions et inscriptions
 
@@ -245,7 +285,11 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Formulaire d'édition],
 )
 
-== Titre a rajouter
+///////////////////////
+// SECURITE DES MOTS DE PASSE
+///////////////////////
+
+=== Sécurité des mots de passe
 
 - *Développé par :* Johan
 
@@ -258,12 +302,16 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Problèmes :* le validateur qui compare le mot de passe aux informations de l'utilisateur
   ne fonctionne pas pleinement, car il est prévu pour le modèle d'utilisateur de Django et
-  non pour notre modèle `Utilisateur`.
+  nous avons créer et utiliser notre propre modèle 'utilisateur'.
 
 #figure(
-  image("img/changer-photo.png", width: 80%), //A CHANGER
+  image("img/erreur-mdp-inscription.png", width: 80%),
   caption: [Message d'erreur pour un mot de passe trop faible à l'inscription],
 )
+
+///////////////////////
+// GESTION DES SESSIONS
+///////////////////////
 
 === Gestion des sessions et de la déconnexion
 
@@ -280,6 +328,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Formulaire d'édition],
 )
 
+///////////////////////
+// CREATION ET GESTION + SUPPRESSION DES TABLEAUX
+///////////////////////
+
 === Création et gestion + suppression des tableaux
 
 - *Développé par :* Maxence
@@ -290,6 +342,9 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Limites :* En raison de manque de temps, la gestion des tableau est concentrée sur l'essentiel et non des fonctionnalitées très poussées (archivage par exemple)
 
+///////////////////////
+// CREATION ET GESTION DES CATEGORIES
+///////////////////////
 
 === Création et gestion des catégories
 
@@ -301,6 +356,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Limites :* Les catégories ne peuvent être gérées que de manière assez classique : création, modification et suppression. Une amélioration future pourrait etre le changement d'ordre des catégories dans le même style que le drag and drop des cartes en renseignant peut etre une ligne ID d'ordre dans la table des catégories.
 
+///////////////////////
+// CREATION ET GESTION DES CARTES
+///////////////////////
+
 === Création et gestion des cartes
 
 - *Développé par :* Maxence
@@ -311,6 +370,9 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Limites :* Les cartes restent relativement simples et ne proposent pas encore certaines fonctionnalités que l'on pourrait retrouver sur des outils plus avancés, comme les dates limites, les pièces jointes ou les commentaires, ces fonctions étaient bien plus longues à implémenter.
 
+///////////////////////
+// GESTION DES MEMBRES
+///////////////////////
 
 === Gestion des membres et des permissions
 
@@ -322,6 +384,10 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Limites :* Nous n'avons développé que deux niveaux de droits, nous aurions pu en créer plus avec plus de temps.
 
+
+///////////////////////
+// COMMUNICATION EN TEMPS REEL AVEC DJANGO CHANNELS
+///////////////////////
 
 === Communication en temps réel avec Django Channels
 
