@@ -66,7 +66,7 @@
 
 - *Développé par :* Maxence
 
-- *Comment :* Les catégories sont directement associées à un tableau. Lors de leur création, je récupère le tableau concerné et vérifie que l'utilisateur appartiens bien au tableau. Je crée ensuite une nouvelle catégorie en renseignant son nom, sa description, son créateur et son tableau.
+- *Comment :* Pour ajouter une nouvelle catégorie cliquez simplement sur le "+" dans le menu en haut à droitee dans la vue des tableaux. Les catégories sont directement associées à un tableau. Lors de leur création, je récupère le tableau concerné et vérifie que l'utilisateur appartiens bien au tableau. Je crée ensuite une nouvelle catégorie en renseignant son nom, sa description, son créateur et son tableau.
   J'ai également développé les fonctions permettant de modifier et de supprimer les catégories. La modification ET la suppression sont réservées aux administrateurs du tableau  et ne sont visibles que si ils sont bien administrateur grâcee à un if dans le template.
 
 - *Difficultés :* La principale difficulté était de bien gérer les relations entre les catégories et les tableaux, en effet, lors de la création du modèle il a fallu que je pense a cette relation en 1 tableau pour n catégories. Il fallait notamment s'assurer qu'une catégorie soit toujours associée au bon tableau et qu'un utilisateur ne puisse pas intervenir sur les catégories d'un autre tableau pour des raisons de cyber sécurité.
@@ -75,49 +75,113 @@
 
 #figure(
   image("../rapport-projet/img/AjoutCategorie.png", width: 80%),
-  caption: [Création du tableau],
+  caption: [Création d'une catégorie],
 )
 #figure(
   image("../rapport-projet/img/DeletionCategorie.png", width: 80%),
-  caption: [Bouton de suppression du tableau],
+  caption: [Bouton de suppression des catégorie],
 )
 #figure(
   image("../rapport-projet/img/EditionCategorie.png", width: 80%),
-  caption: [Tableau avant],
+  caption: [édition d'une catégorie avant],
 )
 #figure(
   image("../rapport-projet/img/EditionCategorie2.png", width: 80%),
-  caption: [Tableau après],
+  caption: [édition d'une catégorie après],
 )
 
 === Création et gestion des cartes
 
 - *Développé par :* Maxence
 
-- *Comment :* fonctions createNewCard CardDeletion et editCard : Les cartes sont associées à une catégorie et possèdent un créateur. Lors de leur création, la fonction récupère les informations du formulaire et les enregistre dans la base de données. J'ai également ajouté la possibilité d'associer plusieurs collaborateurs à une carte grâce à une relation many to many entre les utilisateurs et les cartes : je récupère la liste des identifiants envoyés par le formulaire avec request.POST.getlist(), puis je vérifie que les utilisateurs sélectionnés appartiennent bien au tableau avant de les associer.
+- *Comment :* Pour ajouter une carte, le bouton "créer une cartee permet d'ouvrir le formulaire utilisé pour cela. les fonctions de la view utilisées sont createNewCard CardDeletion et editCard : Les cartes sont associées à une catégorie et possèdent un créateur. Lors de leur création, la fonction récupère les informations du formulaire et les enregistre dans la base de données.
+  J'ai également ajouté la possibilité d'associer plusieurs collaborateurs à une carte grâce à une relation many to many entre les utilisateurs et les cartes : je récupère la liste des identifiants envoyés par le formulaire avec request.POST.getlist(), puis je vérifie que les utilisateurs sélectionnés appartiennent bien au tableau avant de les associer.
+  Enfin, les options pour supprimer ainsi que modifier une carte sont relativement similaires aux tableaux ainsi qu'aux catégories.
 
 - *Difficultés :* La gestion des collaborateurs a été une difficulté supplémentaire. il s'agissait également d'un many to many mais étant un peu différent du premier, il a fallu s'adapter et trouver comment cela fonctionnait. J'ai notamment utilisé getlist() pour récupérer plusieurs valeurs provenant d'un même formulaire, puis set() pour enregistrer les associations dans la base de données.
 
 - *Limites :* Les cartes restent relativement simples et ne proposent pas encore certaines fonctionnalités que l'on pourrait retrouver sur des outils plus avancés, comme les dates limites, les pièces jointes ou les commentaires, ces fonctions étaient bien plus longues à implémenter.
 
+#figure(
+  image("../rapport-projet/img/AjoutCard.png", width: 80%),
+  caption: [Création d'une carte],
+)
+#figure(
+  image("../rapport-projet/img/DeletionCard.png", width: 80%),
+  caption: [Bouton de suppression des cartes],
+)
+#figure(
+  image("../rapport-projet/img/EditionCard.png", width: 80%),
+  caption: [édition de carte avant],
+)
+#figure(
+  image("../rapport-projet/img/EditionCard2.png", width: 80%),
+  caption: [édition de carte après],
+)
 
 === Gestion des membres et des permissions
 
 - *Développé par :* Maxence
 
-- *Comment :* J'ai créé une fonction permettant à plusieurs utilisateurs de travailler sur un même tableau. La table Membership fait le lien entre un utilisateur et un tableau et permet de lui attribuer un rôle : administrateur ou utilisateur. J'ai égalmeent développé les fonctions permettant d'ajouter un membre à un tableau, de le retirer, de quitter un tableau ou encore de promouvoir un utilisateur au rang d'administrateur si on st administrateur soi même. La fonction is_admin_tab permet de vérifier facilement si un utilisateur possède les droits d'administration sur un tableau.
+- *Comment :* J'ai créé une fonction permettant à plusieurs utilisateurs de travailler sur un même tableau.
+  Pour supprimer un utilisateur, il faut vous rendre dans l'icon avec deux silouhettes, puis l'icone de poubelle, pour les promouvoir, l'icone de silouhette jaune. Enfin, pour ajouter un membre au tableau, l'icone de silouhette avec un "+" permet de rentrer le mail d'un utilisateur.
+  La table Membership fait le lien entre un utilisateur et un tableau et permet de lui attribuer un rôle : administrateur ou utilisateur.
+  La vue permettant d'ajouter des utilisateur addmembers possède dans un premier temps une verification permettant d'assurer que l'administrateur est la personne qui essaie d'ajouter, ensuite, une verification permettant de vérifier l'existance de l'utilisateur est faite, enfin, ce dernier est ajouté si il existe des messages d'erreurs ou de reussite sont envoyés en fonction de l'issue de la fonction.
+  Pour que les administrateurs puissent garder le controle du tableau, j'ai égalment développé les fonctions permettant d'ajouter un membre à un tableau, de le retirer, de quitter un tableau ou encore de promouvoir un utilisateur au rang d'administrateur si on st administrateur soi même.
+  La fonction is_admin_tab permet de vérifier facilement si un utilisateur possède les droits d'administration sur un tableau.
 
-- *Difficultés :* Jai du faire très attentions au notions de sécurité pour éviter toute action quo pourrait promouvoir a mauvaise personne.
+- *Difficultés :* Jai du faire très attentions au notions de sécurité pour éviter toute action qui pourrait promouvoir a mauvaise personne ou que le sutilsiateurs puisse s'auto promouvoir, cela a été évité grace à dee multiples verifications dans les différentes vues.
 
 - *Limites :* Nous n'avons développé que deux niveaux de droits, nous aurions pu en créer plus avec plus de temps.
 
+#figure(
+  image("../rapport-projet/img/addUser.png", width: 80%),
+  caption: [Ajout d'un utilisateur],
+)
+#figure(
+  image("../rapport-projet/img/failUser.png", width: 80%),
+  caption: [Ajout d'un utilisateur - echec],
+)
+#figure(
+  image("../rapport-projet/img/successUser.png", width: 80%),
+  caption: [Ajout d'un utilisateur - reussite],
+)
+#figure(
+  image("../rapport-projet/img/editordelete.png", width: 80%),
+  caption: [Promotion et suppression des utilisateurs],
+)
 
 === Communication en temps réel avec Django Channels
 
 - *Développé par :* Maxence
 
-- *Comment :* En complément du JavaScript, j'ai utilisé Django Channels pour gérer les connexions WebSocket côté serveur. Lorsqu'un utilisateur se connecte à un tableau, le Consumer vérifie son identité et son appartenance au tableau avant de l'ajouter à un groupe correspondant. Lorsqu'une carte est déplacée, la vue `changeCategory` enregistre sa nouvelle catégorie dans la base de données puis envoie un événement au groupe WebSocket du tableau. Les autres utilisateurs connectés reçoivent alors les informations nécessaires pour actualiser leur affichage sans recharger la page.
+- *Comment :* En complément du JavaScript, j'ai utilisé Django Channels pour gérer les connexions WebSocket côté serveur.
+  Lorsqu'un utilisateur se connecte à un tableau, le Consumer vérifie son identité et son appartenance au tableau avant de l'ajouter à un groupe correspondant. Lorsqu'une carte est déplacée, la vue `changeCategory` enregistre sa nouvelle catégorie dans la base de données puis envoie un événement au groupe WebSocket du tableau.
+  Les autres utilisateurs connectés reçoivent alors les informations nécessaires pour actualiser leur affichage sans recharger la page.
 
-- *Difficultés :* J'ai eu beaucoup de difficultés à comprendre le fonctionnement des WebSockets et de Django Channels. Il fallait notamment comprendre la différence entre les vues Django classiques et les Consumers, ainsi que le fonctionnement des groupes de communication. La gestion de l'asynchrone avec async, await et async_to_sync a également demandé un temps d'adaptation.
+- *Difficultés :* J'ai eu beaucoup de difficultés à comprendre le fonctionnement des WebSockets et de Django Channels.
+  Il fallait notamment comprendre la différence entre les vues Django classiques et les Consumers, ainsi que le fonctionnement des groupes de communication. La gestion de l'asynchrone avec async, await et async_to_sync a également demandé un temps d'adaptation.
 
 - *Limites :* La communication en temps réel est actuellement limitée au déplacement des cartes. Les créations, suppressions et modifications des autres éléments ne sont pas encore synchronisées automatiquement entre les différents utilisateurs.
+
+=== Gestion de la deconnexion
+
+- *Développé par :* Maxence
+
+- *Comment :* Outre la suppression de pagee, il fallait pouvoir se déconnecter, j'ai ajouté alors un bouton pour se déconnecter, celui ci supprime la session en cours et renvoie vers la page d'accueil avec les liens de connexion.
+
+#figure(
+  image("../rapport-projet/img/decon.png", width: 80%),
+  caption: [Bouton de deconnexion],
+)
+
+=== quitter un tableau
+
+- *Développé par :* Maxence
+
+- *Comment :* Outre la suppression de pagee, il fallait pouvoir se déconnecter, j'ai ajouté alors un bouton pour se déconnecter, celui ci supprime la session en cours et renvoie vers la page d'accueil avec les liens de connexion.
+
+#figure(
+  image("../rapport-projet/img/decon.png", width: 80%),
+  caption: [Bouton de deconnexion],
+)
