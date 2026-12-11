@@ -313,7 +313,7 @@ def CategoryDeletion(request, tableauId, CategorieId):
         return redirect('projet:tableau-view', tableauId)
 
     categorie.delete()
-    messages.success(request, "tableau supprimée.")
+    messages.success(request, "Catégorie supprimée.")
     return redirect('projet:tableau-view', tableauId)
 
 # supprimer une carte

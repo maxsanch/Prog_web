@@ -139,6 +139,10 @@
                     </div>
                     {% endfor %}
                 </div>
+                {% if is_admin %}
+                <a href="{% url 'projet:CategoryDeletion' tableau.id categorie.id %}" class="danger">Supprimer la
+                    catégorie</a>
+                {% endif %}
                 <form id="create-{{ categorie.id }}" method="post" class="formulaireTableaux hidden"
                     action="{% url 'projet:createNewCard' tableau.id categorie.id %}">
                     {% csrf_token %}
