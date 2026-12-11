@@ -86,7 +86,7 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Page profil en thème sombre],
 )
 
-=== ouverture et fermeture des formulaires et liste d'utilisateurs
+=== Ouverture et fermeture des formulaires et liste d'utilisateurs
 
 - *Développé par :* Maxence
 
@@ -106,6 +106,27 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 #figure(
   image("../rapport-projet/img/m2.png", width: 80%),
   caption: [Formulaire ouvert],
+)
+
+- *Développé par :* Johan
+
+- *Comment :* à chaque caractère tapé, le mot de passe est testé avec des expressions
+  régulières (12 caractères, majuscule, minuscule, chiffre, caractère spécial) ; chaque
+  règle respectée passe en vert.
+
+- *Limites :* C'est juste une aide visuelle la vérification est contournable, il suffit de désactiver coter serveur la vérification.
+  Mais les mêmes règles sont vérifiées côté serveur par Django.
+
+- *Problèmes :* plusieurs champs portaient le même `id`, le script écoutait donc le mauvais
+  champ ; j'ai attribué à chaque champ un identifiant unique.
+
+#figure(
+  stack(
+    spacing: 10pt,
+    image("img/checklist-mdp.png", width: 90%),
+    image("img/checklist-mdp-norespect.png", width: 90%),
+  ),
+  caption: [Règles du mot de passe respectées (en haut) et non respectées (en bas)],
 )
 
 === Gérer l'édition de cartes
@@ -183,6 +204,26 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
   caption: [Formulaire d'édition],
 )
 
+=== Ajouter une photo de profil (envoi automatique)
+
+- *Développé par :* Johan
+
+- *Comment :* le bouton « Changer la photo » ouvre la fenêtre de choix de fichier.
+  Dès qu'une image est sélectionnée, le formulaire est envoyé automatiquement au serveur,
+  sans avoir à cliquer sur un bouton « Enregistrer ».
+
+- *Limites :* il n'y a pas d'aperçu de l'image avant l'envoi du fichier : on ne peut pas
+  vérifier ou recadrer la photo avant qu'elle soit enregistrée.
+
+- *Problèmes :* l'écouteur d'événement était d'abord placé à l'intérieur de la fonction
+  qu'il devait déclencher, donc il n'était jamais activé ; il a été déplacé en dehors.
+
+#figure(
+  image("img/changer-photo.png", width: 80%),
+  caption: [Bouton de changement de la photo de profil],
+)
+
+
 == Fonctionnalités Django
 
 === Gestion des connexions et inscriptions
@@ -202,6 +243,26 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 #figure(
   image("../rapport-projet/img/connexion2.png", width: 80%),
   caption: [Formulaire d'édition],
+)
+
+== Titre a rajouter
+
+- *Développé par :* Johan
+
+- *Comment :* j'ai configuré les validateurs de Django et créé un validateur personnalisé
+  pour imposer 12 caractères, une majuscule, une minuscule, un chiffre et un caractère
+  spécial, avec un mot de passe enregistré hashé en base de données.
+
+- *Limites :* il n'y a pas de limitation du nombre de tentatives de connexion : une personne
+  peut essayer de nombreux mots de passe à la suite.
+
+- *Problèmes :* le validateur qui compare le mot de passe aux informations de l'utilisateur
+  ne fonctionne pas pleinement, car il est prévu pour le modèle d'utilisateur de Django et
+  non pour notre modèle `Utilisateur`.
+
+#figure(
+  image("img/changer-photo.png", width: 80%), //A CHANGER
+  caption: [Message d'erreur pour un mot de passe trop faible à l'inscription],
 )
 
 === Gestion des sessions et de la déconnexion
@@ -229,6 +290,7 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Limites :* En raison de manque de temps, la gestion des tableau est concentrée sur l'essentiel et non des fonctionnalitées très poussées (archivage par exemple)
 
+
 === Création et gestion des catégories
 
 - *Développé par :* Maxence
@@ -248,71 +310,8 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 - *Difficultés :* La gestion des collaborateurs a été une difficulté supplémentaire. il s'agissait également d'un many to many mais étant un peu différent du premier, il a fallu s'adapter et trouver comment cela fonctionnait. J'ai notamment utilisé getlist() pour récupérer plusieurs valeurs provenant d'un même formulaire, puis set() pour enregistrer les associations dans la base de données.
 
 - *Limites :* Les cartes restent relativement simples et ne proposent pas encore certaines fonctionnalités que l'on pourrait retrouver sur des outils plus avancés, comme les dates limites, les pièces jointes ou les commentaires, ces fonctions étaient bien plus longues à implémenter.
->>>>>>> 4a73e253ec1a1edffc5d20758d5ba8eca5c69f0d
 
-- *Développé par :* Johan
 
-<<<<<<< HEAD
-- *Comment :* à chaque caractère tapé, le mot de passe est testé avec des expressions
-  régulières (12 caractères, majuscule, minuscule, chiffre, caractère spécial) ; chaque
-  règle respectée passe en vert.
-
-- *Limites :* C'est juste une aide visuelle la vérification est contournable, il suffit de désactiver coter serveur la vérification.
-  Mais les mêmes règles sont vérifiées côté serveur par Django.
-
-- *Problèmes :* plusieurs champs portaient le même `id`, le script écoutait donc le mauvais
-  champ ; j'ai attribué à chaque champ un identifiant unique.
-
-#figure(
-  stack(
-    spacing: 10pt,
-    image("img/checklist-mdp.png", width: 90%),
-    image("img/checklist-mdp-norespect.png", width: 90%),
-  ),
-  caption: [Règles du mot de passe respectées (en haut) et non respectées (en bas)],
-)
-
-=== Ajouter une photo de profil (envoi automatique)
-
-- *Développé par :* Johan
-
-- *Comment :* le bouton « Changer la photo » ouvre la fenêtre de choix de fichier.
-  Dès qu'une image est sélectionnée, le formulaire est envoyé automatiquement au serveur,
-  sans avoir à cliquer sur un bouton « Enregistrer ».
-
-- *Limites :* il n'y a pas d'aperçu de l'image avant l'envoi du fichier : on ne peut pas
-  vérifier ou recadrer la photo avant qu'elle soit enregistrée.
-
-- *Problèmes :* l'écouteur d'événement était d'abord placé à l'intérieur de la fonction
-  qu'il devait déclencher, donc il n'était jamais activé ; il a été déplacé en dehors.
-
-#figure(
-  image("img/changer-photo.png", width: 80%),
-  caption: [Bouton de changement de la photo de profil],
-)
-
-== Fonctionnalités Django
-
-=== Sécurité des mots de passe
-
-- *Développé par :* Johan
-
-- *Comment :* j'ai configuré les validateurs de Django et créé un validateur personnalisé
-  pour imposer 12 caractères, une majuscule, une minuscule, un chiffre et un caractère
-  spécial, avec un mot de passe enregistré hashé en base de données.
-
-- *Limites :* il n'y a pas de limitation du nombre de tentatives de connexion : une personne
-  peut essayer de nombreux mots de passe à la suite.
-
-- *Problèmes :* le validateur qui compare le mot de passe aux informations de l'utilisateur
-  ne fonctionne pas pleinement, car il est prévu pour le modèle d'utilisateur de Django et
-  non pour notre modèle `Utilisateur`.
-
-#figure(
-  image("img/changer-photo.png", width: 80%), //A CHANGER
-  caption: [Message d'erreur pour un mot de passe trop faible à l'inscription],
-)
-=======
 === Gestion des membres et des permissions
 
 - *Développé par :* Maxence
@@ -323,6 +322,7 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Limites :* Nous n'avons développé que deux niveaux de droits, nous aurions pu en créer plus avec plus de temps.
 
+
 === Communication en temps réel avec Django Channels
 
 - *Développé par :* Maxence
@@ -332,7 +332,7 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 - *Difficultés :* J'ai eu beaucoup de difficultés à comprendre le fonctionnement des WebSockets et de Django Channels. Il fallait notamment comprendre la différence entre les vues Django classiques et les Consumers, ainsi que le fonctionnement des groupes de communication. La gestion de l'asynchrone avec async, await et async_to_sync a également demandé un temps d'adaptation.
 
 - *Limites :* La communication en temps réel est actuellement limitée au déplacement des cartes. Les créations, suppressions et modifications des autres éléments ne sont pas encore synchronisées automatiquement entre les différents utilisateurs.
->>>>>>> 4a73e253ec1a1edffc5d20758d5ba8eca5c69f0d
+
 
 // =============================================================================
 // PAGE FINALE
