@@ -179,7 +179,9 @@
 
 - *Développé par :* Maxence
 
-- *Comment :* Outre la suppression de pagee, il fallait pouvoir se déconnecter, j'ai ajouté alors un bouton pour se déconnecter, celui ci supprime la session en cours et renvoie vers la page d'accueil avec les liens de connexion.
+- *Comment :* En plus de la suppression de tableaux, il était nécéssaire de pouvoir également le quitter aussi, pour c faire, j'ai réalisé une fonction similaire à la fonction de suppression de membres, mais pour soi même. en cliquant sur le bouton rouge à coté des utilsateurs vous  pourrez alors quitter le tableau auquel vous êtes assignés.
+
+- *Limites :* ajouter unee intrface de confirmation aurait pu ^un point supplémentair  à ajouter afin d'éviter une mauvaise manipulation.
 
 #figure(
   image("../rapport-projet/img/decon.png", width: 80%),
