@@ -36,6 +36,8 @@
   lang: "fr",
 )
 
+#show link: set text(fill: blue)
+
 // =============================================================================
 // INTRODUCTION
 // =============================================================================
@@ -44,12 +46,16 @@
 
 == Lien de notre application
 
+Notre application est accessible à l'adresse suivante : #link("https://ADRESSE-DU-SITE")[https://ADRESSE-DU-SITE].
+
 == Lien github de notre projet
+
+Le code source du projet est disponible sur notre dépôt #link("https://github.com/maxsanch/Prog_web")[GitHub].
 
 == Objectif / Résumé
 
-Nous avons eu l'idée de conceptionner une application web de gestions de projets collaboratif inspirée de Trello.
-Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs projets en déléguant a chacun des taches spécifiques.
+Nous avons eu l'idée de concevoir une application web de gestion de projets collaborative, inspirée de Trello.
+Le but est qu'un groupe comme le nôtre puisse gérer ses projets en attribuant à chacun des tâches précises.
 
 // =============================================================================
 // LISTE DES FONCTIONNALITES
@@ -67,18 +73,16 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Développé par :* Johan
 
-- *Comment :* le bouton ajoute ou retire la classe `light` sur la balise `<html>` et le choix est mémorisé dans le `localStorage`.
-  La page Préférences permet aussi de choisir le thème avec deux boutons : `data-theme`
-  qui indique le thème de chaque bouton, et `updateTheme` qui active celui qui
-  correspond au thème actuel.
+- *Comment :* le bouton du thème clair/sombre ajoute ou retire la classe `light` sur la balise `<html>`,
+  et je garde le choix dans le `localStorage`. Dans Préférences, on peut aussi choisir
+  directement le thème avec deux boutons.
 
-- *Limites :* le choix du thème est stocké dans le navigateur, pas dans le compte.
-  Si l'utilisateur se connecte sur un autre appareil, le thème ne sera pas conservé.
+- *Limites :* le thème est gardé dans le navigateur et pas dans le compte, donc si on se
+  connecte sur un autre appareil, on retrouve le thème par défaut.
 
-- *Problèmes :* au moment de coder ces fonctions, une erreur dans une autre partie du script
-  bloquait tout le code qui suivait : `getElementById` renvoyait `null` sur les pages où
-  l'élément n'existe pas, et appeler `addEventListener` sur `null` provoquait une erreur.
-  Pour corriger, j'ai ajouté l'opérateur `?.`, qui n'appelle la méthode que si l'élément existe.
+- *Problèmes :* une erreur dans une autre partie du script bloquait tout le code qui suivait,
+  parce que `getElementById` renvoyait `null` sur les pages où l'élément n'existe pas.
+  J'ai réglé ça avec l'opérateur `?.`, qui n'appelle la méthode que si l'élément existe.
 
 #figure(
   image("./img/theme-clair.png", width: 80%),
@@ -124,14 +128,15 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Développé par :* Johan
 
-- *Comment :* à chaque caractère tapé, le mot de passe est testé avec des expressions
-  régulières (12 caractères, majuscule, minuscule, chiffre, caractère spécial) ; chaque
+- *Comment :* à chaque caractère tapé, je teste le mot de passe avec des expressions
+  régulières (12 caractères, majuscule, minuscule, chiffre, caractère spécial), et chaque
   règle respectée passe en vert.
 
-- *Limites :* C'est juste une aide visuelle la vérification est contournable en désactivant le javasvcript.
+- *Limites :* c'est seulement une aide visuelle, on peut la contourner en désactivant le
+  JavaScript.
 
-- *Problèmes :* au moment de coder la fonction j'avais plusieurs champs portaient le même `id`, le script écoutait donc le mauvais
-  champ ; j'ai attribué à chaque champ un identifiant unique.
+- *Problèmes :* plusieurs champs avaient le même `id`, donc le script écoutait le mauvais
+  champ. J'ai donné un identifiant différent à chaque champ pour la vérification.
 
 #figure(
   stack(
@@ -227,6 +232,7 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 - *Difficultés :* J'ai dû adapter le comportement du menu pour qu'il puisse être ouvert et fermé sans perturber la mise en page du reste de l'application, notamment sur les écrans de téléphone où j'ai dû faire l'inverse.
 
 - *Limites :* Le menu est uniquement contrôlable à l'aide de l'icône prévue à cet effet. Il pourrait être amélioré en permettant également sa fermeture lorsqu'on clique en dehors de celui-ci.
+
 #figure(
   image("../rapport-projet/img/menu1.png", width: 80%),
   caption: [Formulaire d'édition],
@@ -240,18 +246,14 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 // AJOUTER UNE PHOTO DE PROFIL
 ///////////////////////
 
-=== Ajouter une photo de profil (envoi automatique)
+=== Envoi automatique de la photo de profil
 
 - *Développé par :* Johan
 
-- *Comment :* le bouton « Changer la photo » ouvre la fenêtre de choix de fichier.
-  Dès qu'une image est sélectionnée, le formulaire est envoyé automatiquement au serveur,
-  sans avoir à cliquer sur un bouton « Enregistrer ».
+- *Comment :* le bouton « Changer la photo » ouvre la fenêtre de choix de fichier, et dès
+  qu'une image est choisie, le formulaire part tout seul, sans bouton « Enregistrer ».
 
-- *Limites :* L'image est directement uploadée et enregistrée sans avoir la possibilité de la recadrer
-
-- *Problèmes :* J'ai du regarder comment fonctionnait l'upload de photo avec Django
-  ce qui ma pris un peu de temps avant de le faire fonctionner
+- *Limites :* la photo est envoyée directement, on ne peut pas la voir ni la recadrer avant.
 
 #figure(
   image("img/changer-photo.png", width: 80%),
@@ -292,20 +294,112 @@ Le but est de faire en sorte qu'un groupe comme le nôtre, puisse gerer leurs pr
 
 - *Développé par :* Johan
 
-- *Comment :* j'ai configuré les validateurs de Django et créé un validateur personnalisé
-  pour imposer 12 caractères, une majuscule, une minuscule, un chiffre et un caractère
-  spécial, avec un mot de passe enregistré hashé en base de données.
+- *Comment :* j'ai configuré les validateurs de Django et créé un validateur pour
+  imposer 12 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.
+  Les mots de passe sont enregistrés hashés.
 
-- *Limites :* il n'y a pas de limitation du nombre de tentatives de connexion : une personne
-  peut essayer de nombreux mots de passe à la suite.
+- *Limites :* il n'y a pas de limite de tentatives de connexion, donc quelqu'un peut essayer
+  plein de mots de passe à la suite.
 
-- *Problèmes :* le validateur qui compare le mot de passe aux informations de l'utilisateur
-  ne fonctionne pas pleinement, car il est prévu pour le modèle d'utilisateur de Django et
-  nous avons créer et utiliser notre propre modèle 'utilisateur'.
+- *Problèmes :* le validateur qui compare le mot de passe aux infos de l'utilisateur ne marche
+  pas vraiment, parce qu'il est prévu pour le modèle de Django et qu'on a créé notre propre
+  modèle `Utilisateur`.
 
 #figure(
   image("img/erreur-mdp-inscription.png", width: 80%),
   caption: [Message d'erreur pour un mot de passe trop faible à l'inscription],
+)
+
+///////////////////////
+// PAGE PROFIL
+///////////////////////
+
+=== Page profil et modification des informations
+
+- *Développé par :* Johan
+
+- *Comment :* la page pour modifier son profil est faite en plusieurs parties (Mon profil,
+  Mot de passe, Préférences), et une fonction commune `get_profile_context` prépare
+  les infos de la colonne de gauche. Dans « Mon profil », on peut changer son prénom, son nom
+  et son email, et je vérifie que l'email n'est pas déjà pris par un autre compte.
+
+- *Limites :* je ne vérifie pas côté serveur si les champs sont vides, et il n'y a pas de
+  confirmation avant d'enregistrer les modifications.
+
+#figure(
+   image("img/profil.png", width: 80%),
+   caption: [Modification des informations du profil],
+)
+
+///////////////////////
+// CHANGEMENT DU MOT DE PASSE
+///////////////////////
+
+=== Changement du mot de passe
+
+- *Développé par :* Johan
+
+- *Comment :* avant d'enregistrer le nouveau mot de passe, je vérifie l'ancien, la
+  confirmation, que le nouveau est différent de l'actuel et qu'il respecte les règles.
+
+- *Limites :* il n'y a pas non plus de limite de tentatives sur l'ancien mot de passe, et on
+  peut reprendre un mot de passe utilisé avant l'actuel, car l'historique n'est pas gardé.
+
+- *Problèmes :* dans `urls.py`, j'appelais une mauvaise vue et ça faisait planter l'enregistrement.
+
+#figure(
+   image("img/passwd-change.png", width: 80%),
+   caption: [Changement du mot de passe],
+)
+
+#figure(
+   image("img/change-passwd.png", width: 80%),
+   caption: [Mot de passe correctement changé],
+)
+
+///////////////////////
+// PHOTO DE PROFIL
+///////////////////////
+
+=== Enregistrement de la photo de profil
+
+- *Développé par :* Johan
+
+- *Comment :* l'image est rangée dans le dossier `media/` du serveur et la base de données ne
+  garde que son chemin. Avant, je vérifie qu'elle fait moins de 2 Mo et que c'est vraiment
+  une image PNG ou JPEG. Sans photo, ce sont les initiales qui s'affichent.
+
+- *Limites :* l'image n'est pas redimensionnée, donc une photo lourde est chargée en entier
+  même pour un petit rond.
+
+- *Problèmes :* j'ai dû regarder comment marche l'upload de fichiers avec Django, et j'ai
+  découvert qu'il ne vérifie pas tout seul que le fichier est une vraie image, et qu'il
+  faut utiliser Pillow pour la vérification de fichier.
+
+#figure(
+   image("img/photo-profil.png", width: 80%),
+   caption: [Photo de profil affichée dans le menu],
+)
+
+///////////////////////
+// SUPPRESSION DU COMPTE
+///////////////////////
+
+=== Suppression du compte
+
+- *Développé par :* Johan
+
+- *Comment :* le bouton « Supprimer mon compte » ouvre une fenêtre de confirmation
+  qui demande le mot de passe. Une fois le mot de passe validé, je supprime les tableaux où
+  l'utilisateur est seul, sa photo et son compte, puis je vide la session.
+
+- *Limites :* à cause de la suppression en cascade, les catégories de l'utilisateur partent
+  avec toutes leurs cartes, même celles des autres membres, et un tableau partagé peut se
+  retrouver sans administrateur.
+
+#figure(
+   image("img/suppression-compte.png", width: 70%),
+   caption: [Fenêtre de confirmation de la suppression du compte],
 )
 
 ///////////////////////
