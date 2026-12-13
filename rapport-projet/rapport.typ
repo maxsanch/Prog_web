@@ -46,7 +46,7 @@
 
 == Lien de notre application
 
-Notre application est accessible à l'adresse suivante : #link("https://ADRESSE-DU-SITE")[https://ADRESSE-DU-SITE].
+Notre application est accessible à l'adresse suivante : #link("https://maxence1712.alwaysdata.net")[https://maxence1712.alwaysdata.net].
 
 == Lien github de notre projet
 
