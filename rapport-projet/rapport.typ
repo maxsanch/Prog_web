@@ -57,6 +57,14 @@ Le code source du projet est disponible sur notre dépôt #link("https://github.
 Nous avons eu l'idée de concevoir une application web de gestion de projets collaborative, inspirée de Trello.
 Le but est qu'un groupe comme le nôtre puisse gérer ses projets en attribuant à chacun des tâches précises.
 
+== Compte pré défini
+
+Vous pouvez accéder à un compte avec des tableaux déjà créés et des utilisateurs ajoutés pour tester les fonctionnalités de suppression.
+
+(pour la version locale uniquement, pour être propre, la version en ligne a une base de données vide)
+Voici les logins : #link("compte.administrateur@admin.com")
+mot de passe : Adm1nistrateur&
+
 // =============================================================================
 // LISTE DES FONCTIONNALITES
 // =============================================================================
