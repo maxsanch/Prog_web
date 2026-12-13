@@ -596,6 +596,37 @@ Le but est qu'un groupe comme le nôtre puisse gérer ses projets en attribuant 
   caption: [Bouton de deconnexion],
 )
 
+= Annexes
+
+== Maquette MCD
+
+La maquette MCD réalisé avant la réalisation du projet
+
+#figure(
+  image("./img/maquette-mcd.png", width: 80%),
+  caption: [Maquette MCD du projet],
+)
+
+Le MCD final est un peu différent de ce qui était prévu de base, nous avons rajouté une liaison entre
+les utilisateurs et les cartes en 'many to many' pour gérer les collaborateurs.
+
+== Maquette Figma
+
+#figure(
+  image("./img/maquette-figma-sombre.png", width: 80%),
+  caption: [Maquette Figma du projet en thème sombre],
+)
+
+#figure(
+  image("./img/maquette-figma-clair.png", width: 80%),
+  caption: [Maquette Figma du projet en thème clair],
+)
+
+#figure(
+  image("./img/maquette-figma-profil.png", width: 80%),
+  caption: [Maquette Figma du projet pour la personnalisation du profil],
+)
+
 // =============================================================================
 // PAGE FINALE
 // =============================================================================
